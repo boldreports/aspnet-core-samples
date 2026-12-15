@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /*?_gl=*
+Disallow: /*&_gl=*
+Disallow: /*?_ga=*
+Disallow: /*&_ga=*

@@ -1,0 +1,1553 @@
+/*
+ * Bold Reports website theme for the demo sample browsers.
+ * Mirrors the design tokens used on www.boldreports.com (Geist type, warm neutrals,
+ * black 4px buttons, #ff4800 accent). Load this file AFTER the common chrome styles
+ * (header, sidebar, main-content, preview); it only restyles the sample-browser chrome
+ * and does not touch the Report Viewer / Designer control themes.
+ */
+
+@font-face {
+    font-family: "Geist";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("https://cdn.jsdelivr.net/npm/geist@1.3.1/dist/fonts/geist-sans/Geist-Variable.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Geist Mono";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("https://cdn.jsdelivr.net/npm/geist@1.3.1/dist/fonts/geist-mono/GeistMono-Variable.woff2") format("woff2");
+}
+
+:root {
+    --bd-font: "Geist", "Geist Sans", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --bd-mono: "Geist Mono", ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+    --bd-ink: #020202;
+    --bd-ink-2: #4d4947;
+    --bd-ink-3: #696969;
+    --bd-muted: #b5b0ad;
+    --bd-bg: #ffffff;
+    --bd-band: #f7f7f8;
+    --bd-soft: #f0eeed;
+    --bd-line: #e5e5e5;
+    --bd-line-2: #d6d3d2;
+    --bd-btn: #020202;
+    --bd-btn-hover: #2a2a2a;
+    --bd-btn-ink: #ffffff;
+    --bd-accent: #ff4800;
+    --bd-accent-ink: #c2410c;
+    --bd-accent-soft: rgba(255, 72, 0, 0.08);
+    --bd-link: #2563eb;
+    --bd-code-bg: #0b0b0c;
+    --bd-card-shadow: 0 0 0 1px rgba(0, 0, 0, 0.02), 0 12px 24px -14px rgba(0, 0, 0, 0.12);
+    --bd-ease: cubic-bezier(.2, .8, .2, 1);
+}
+
+/* ---------- Base ---------- */
+
+html body {
+    font-family: var(--bd-font);
+    color: var(--bd-ink-2);
+    background-color: var(--bd-band);
+    -webkit-font-smoothing: antialiased;
+}
+
+.splash .message {
+    font-family: var(--bd-font);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--bd-ink);
+}
+
+.splash .loader > div {
+    background-color: var(--bd-ink);
+}
+
+/* ---------- Header (sample browser + preview window) ---------- */
+
+.ej-sb-header,
+.ej-preview-header {
+    font-family: var(--bd-font);
+    background-color: var(--bd-bg);
+    border-bottom: 1px solid var(--bd-line);
+    box-shadow: none;
+}
+
+.ej-sb-header .ej-sb-left-side .ej-sb-hamburger-icon,
+.ej-sb-header .ej-sb-left-side .ej-sb-hamburger-icon::before {
+    color: var(--bd-ink);
+}
+
+.ej-sb-header .ej-sb-left-side .ej-sb-hamburger-icon {
+    border-radius: 6px;
+}
+
+.ej-sb-header .ej-sb-left-side .ej-sb-hamburger-icon:hover,
+.ej-sb-header .ej-sb-left-side .ej-sb-hamburger-icon:focus-visible {
+    background: var(--bd-soft);
+    border-color: var(--bd-soft);
+    border-radius: 6px;
+}
+
+.ej-sb-header .ej-sb-left-side .ej-sb-divider,
+.ej-preview-header .ej-preview-left-side .ej-preview-divider {
+    background-color: var(--bd-line);
+}
+
+.ej-sb-header .ej-sb-left-side .ej-sb-frameworks-label,
+.ej-preview-header .ej-preview-left-side .ej-preview-frameworks-label {
+    font-family: var(--bd-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--bd-ink-3);
+    margin-right: 12px;
+}
+
+.ej-sb-header .ej-sb-nav,
+.ej-preview-header .ej-preview-nav {
+    padding: 3px;
+    gap: 2px;
+    border-radius: 8px;
+    background: var(--bd-bg);
+    border: 1px solid var(--bd-line);
+    box-shadow: none;
+}
+
+.ej-sb-header .ej-sb-nav .ej-sb-nav-item a,
+.ej-sb-header .ej-sb-nav .ej-sb-nav-item span,
+.ej-preview-header .ej-preview-nav .ej-preview-nav-item a,
+.ej-preview-header .ej-preview-nav .ej-preview-nav-item span {
+    height: 30px;
+    padding: 0 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--bd-ink-2);
+    box-shadow: none;
+}
+
+.ej-sb-header .ej-sb-nav .ej-sb-nav-item a:hover,
+.ej-sb-header .ej-sb-nav .ej-sb-nav-item a:focus-visible,
+.ej-preview-header .ej-preview-nav .ej-preview-nav-item a:hover,
+.ej-preview-header .ej-preview-nav .ej-preview-nav-item a:focus-visible {
+    color: var(--bd-ink);
+    background-color: var(--bd-soft);
+    box-shadow: none;
+}
+
+.ej-sb-header .ej-sb-nav .ej-sb-nav-item.active span,
+.ej-sb-header .ej-sb-nav .ej-sb-nav-item.active a,
+.ej-preview-header .ej-preview-nav .ej-preview-nav-item.active span,
+.ej-preview-header .ej-preview-nav .ej-preview-nav-item.active a {
+    background-color: var(--bd-accent-soft);
+    color: var(--bd-accent-ink);
+    box-shadow: inset 0 0 0 1px rgb(255 72 0 / 25%);
+}
+
+.ej-sb-header .ej-sb-right-side,
+.ej-preview-header .ej-preview-right-side {
+    gap: 10px;
+}
+
+.ej-sb-header .ej-sb-right-side .ej-sb-button,
+.ej-preview-header .ej-preview-right-side .ej-preview-button {
+    height: 38px;
+    padding: 0 16px;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    border-radius: 4px;
+    box-shadow: none;
+    transition: background-color 0.2s var(--bd-ease), border-color 0.2s var(--bd-ease), color 0.2s var(--bd-ease);
+}
+
+.ej-sb-header .ej-sb-right-side .ej-sb-product-detail,
+.ej-preview-header .ej-preview-right-side .ej-preview-product-detail {
+    color: var(--bd-ink);
+    background-color: var(--bd-bg);
+    border: 1px solid var(--bd-line-2);
+}
+
+.ej-sb-header .ej-sb-right-side .ej-sb-product-detail:hover,
+.ej-sb-header .ej-sb-right-side .ej-sb-product-detail:focus-visible,
+.ej-preview-header .ej-preview-right-side .ej-preview-product-detail:hover,
+.ej-preview-header .ej-preview-right-side .ej-preview-product-detail:focus-visible {
+    color: var(--bd-ink);
+    background-color: var(--bd-bg);
+    border-color: var(--bd-ink-3);
+}
+
+.ej-sb-header .ej-sb-right-side .ej-sb-try-it-free,
+.ej-preview-header .ej-preview-right-side .ej-preview-try-it-free {
+    color: var(--bd-btn-ink);
+    background-color: var(--bd-btn);
+    border: 1px solid var(--bd-btn);
+}
+
+.ej-sb-header .ej-sb-right-side .ej-sb-try-it-free:hover,
+.ej-sb-header .ej-sb-right-side .ej-sb-try-it-free:focus-visible,
+.ej-preview-header .ej-preview-right-side .ej-preview-try-it-free:hover,
+.ej-preview-header .ej-preview-right-side .ej-preview-try-it-free:focus-visible {
+    color: var(--bd-btn-ink);
+    background-color: var(--bd-btn-hover);
+    border-color: var(--bd-btn-hover);
+}
+
+@media only screen and (max-width: 1024px) {
+    .ej-sb-header .ej-sb-nav .ej-sb-nav-item a,
+    .ej-sb-header .ej-sb-nav .ej-sb-nav-item span,
+    .ej-preview-header .ej-preview-nav .ej-preview-nav-item a,
+    .ej-preview-header .ej-preview-nav .ej-preview-nav-item span {
+        padding: 0 10px;
+        font-size: 13px;
+    }
+
+    .ej-sb-header .ej-sb-right-side .ej-sb-button,
+    .ej-preview-header .ej-preview-right-side .ej-preview-button {
+        height: 34px;
+        padding: 0 12px;
+        font-size: 14px;
+    }
+}
+
+@media only screen and (max-width: 560px) {
+    .ej-sb-header .ej-sb-nav .ej-sb-nav-item a,
+    .ej-sb-header .ej-sb-nav .ej-sb-nav-item span,
+    .ej-preview-header .ej-preview-nav .ej-preview-nav-item a,
+    .ej-preview-header .ej-preview-nav .ej-preview-nav-item span {
+        height: 28px;
+        padding: 0 8px;
+        font-size: 12px;
+    }
+
+    .ej-sb-header .ej-sb-right-side .ej-sb-button,
+    .ej-preview-header .ej-preview-right-side .ej-preview-button {
+        height: 32px;
+        padding: 0 10px;
+        font-size: 13px;
+    }
+}
+
+/* ---------- Sidebar ---------- */
+
+ej-sidebar {
+    background-color: var(--bd-bg);
+    border-right: 1px solid var(--bd-line);
+}
+
+.ej-sb-sidebar,
+.ej-sb-sidebar-header {
+    font-family: var(--bd-font);
+    background-color: var(--bd-bg);
+    color: var(--bd-ink-2);
+}
+
+.ej-sb-home {
+    border-radius: 6px;
+    color: var(--bd-ink);
+    font-weight: 500;
+}
+
+.ej-sb-home .ej-sb-home-text {
+    font-family: var(--bd-font);
+    font-weight: 500;
+}
+
+.ej-sb-home .ej-sb-home-icon::before {
+    color: var(--bd-ink);
+}
+
+.ej-sb-home:hover,
+.ej-sb-home:focus-visible {
+    background-color: var(--bd-soft);
+    border-color: var(--bd-soft);
+}
+
+.ej-sb-home:focus-visible {
+    border-color: var(--bd-ink-3);
+    box-shadow: none;
+}
+
+.ej-sb-toc {
+    scrollbar-color: var(--bd-line-2) transparent;
+}
+
+.ej-sb-toc::-webkit-scrollbar-thumb {
+    background-color: var(--bd-line-2);
+}
+
+.ej-sb-toc-card {
+    background-color: var(--bd-bg);
+    border: 1px solid var(--bd-line);
+    border-radius: 6px;
+    transition: border-color 0.2s var(--bd-ease), background-color 0.2s var(--bd-ease);
+}
+
+.ej-sb-toc-card:hover,
+.ej-sb-toc-card:focus-visible {
+    border-color: var(--bd-line-2);
+    box-shadow: var(--bd-card-shadow);
+    transform: none;
+}
+
+.ej-sb-toc-card.toc-selected {
+    background-color: var(--bd-soft);
+    border: 1px solid var(--bd-ink);
+}
+
+.ej-sb-toc-card.toc-selected::before {
+    background-color: var(--bd-accent);
+}
+
+.ej-sb-toc-title {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--bd-ink);
+}
+
+.ej-sb-toc-card:hover .ej-sb-toc-title,
+.ej-sb-toc-card:focus-visible .ej-sb-toc-title,
+.ej-sb-toc-card.toc-selected .ej-sb-toc-title {
+    color: var(--bd-ink);
+}
+
+.ej-sb-status {
+    height: 18px;
+    padding: 0 6px;
+    border-radius: 4px;
+    font-family: var(--bd-mono);
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    box-shadow: none;
+}
+
+.ej-sb-status.ej-sb-status-new {
+    background-color: var(--bd-accent-ink);
+}
+
+.ej-sb-status.ej-sb-status-updated {
+    background-color: var(--bd-ink);
+}
+
+/* ---------- Report Writer sample picker ---------- */
+
+.r-w-container .r-w-sample-container .r-w-sample {
+    border: 1px solid var(--bd-line);
+    border-radius: 6px;
+    background-color: var(--bd-bg);
+    font-family: var(--bd-font);
+    color: var(--bd-ink);
+}
+
+.r-w-container .r-w-sample-container .r-w-sample:hover {
+    border-color: var(--bd-ink-3);
+}
+
+.r-w-container .r-w-sample-container .r-w-sample.r-w-sample-active {
+    border-color: var(--bd-ink);
+    color: var(--bd-ink);
+    box-shadow: inset 0 0 0 1px var(--bd-ink);
+}
+
+/* ---------- Main content ---------- */
+
+.ej-main-child-content {
+    background-color: var(--bd-band);
+}
+
+.ej-main-body-content .ej-title {
+    font-family: var(--bd-font);
+    font-size: 28px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+    color: var(--bd-ink);
+    padding: 28px 0 10px 10px;
+}
+
+.ej-main-body-content .ej-meta-description {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--bd-ink-2);
+    padding: 0 0 18px 10px;
+    max-width: 920px;
+}
+
+.ej-main-body-content .ej-nav-header {
+    border-bottom: 1px solid var(--bd-line);
+}
+
+.ej-main-body-content .ej-nav-header .ej-nav-item a {
+    font-family: var(--bd-font);
+    font-weight: 500;
+    font-size: 14px;
+    color: var(--bd-ink-3);
+}
+
+.ej-main-body-content .ej-nav-header .ej-nav-item a:hover {
+    color: var(--bd-ink);
+}
+
+.ej-main-body-content .ej-nav-header .ej-nav-item a.active {
+    color: var(--bd-ink);
+    border-color: var(--bd-ink);
+}
+
+.ej-main-body-content #parentTab .ej-nav .ej-nav-controls {
+    border: 1px solid var(--bd-line);
+    border-radius: 8px;
+    background-color: var(--bd-bg);
+    box-shadow: none;
+    height: 36px;
+    padding: 0 3px;
+}
+
+.ej-main-body-content #parentTab .ej-nav .ej-nav-sub-item {
+    border-radius: 6px;
+    color: var(--bd-ink-2);
+}
+
+.ej-main-body-content #parentTab .ej-nav .ej-nav-sub-item:hover,
+.ej-main-body-content #parentTab .ej-nav .ej-nav-sub-item:focus-visible {
+    color: var(--bd-ink);
+    background-color: var(--bd-soft);
+    border-color: var(--bd-soft);
+}
+
+.ej-main-body-content #parentTab .ej-nav .ej-nav-sub-item:focus-visible {
+    box-shadow: 0 0 0 2px var(--bd-line-2);
+}
+
+.ej-main-body-content #parentTab .ej-nav .ej-nav-divider {
+    background-color: var(--bd-line);
+}
+
+.ej-main-body-content #childTabContainer #childTabContent {
+    background: var(--bd-code-bg);
+    border-radius: 6px;
+}
+
+.ej-main-body-content #childTabContainer .tab-pane {
+    font-family: var(--bd-mono);
+}
+
+.ej-main-body-content .ej-tab-content .tab-pane#ej-description,
+.tab-pane#ej-description {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--bd-ink-2);
+}
+
+body #description a,
+body #ej-description a {
+    color: var(--bd-link);
+}
+
+body #description a:hover,
+body #ej-description a:hover {
+    color: var(--bd-ink);
+}
+
+/* ---------- CTA banner (dark band, like the "Get started" band on boldreports.com) ---------- */
+
+#footer-banner {
+    height: auto;
+    min-height: 0;
+    flex-shrink: 0;
+    background: var(--bd-ink);
+    border: 1px solid var(--bd-ink);
+    border-radius: 6px;
+    color: var(--bd-btn-ink);
+}
+
+#footer-banner > * {
+    font-family: var(--bd-font);
+}
+
+.banner-title {
+    font-size: 30px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--bd-btn-ink);
+}
+
+.banner-feature,
+.banner-feature-text {
+    color: var(--bd-muted);
+    font-size: 15px;
+    font-weight: 400;
+}
+
+.banner-feature .tick-mark:before,
+.banner-feature .tick-mark:after {
+    background-color: var(--bd-accent);
+}
+
+.banner-cta {
+    min-width: 0;
+    height: 48px;
+    padding: 0 22px;
+    background-color: var(--bd-bg);
+    color: var(--bd-ink);
+    font-family: var(--bd-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border-radius: 4px;
+    box-shadow: none;
+    transition: background-color 0.2s var(--bd-ease);
+}
+
+.banner-cta-url:hover .banner-cta,
+.banner-cta-url:focus .banner-cta {
+    background-color: var(--bd-soft);
+    box-shadow: none;
+    transform: none;
+}
+
+.banner-cta-url:focus-visible .banner-cta {
+    outline: 2px solid var(--bd-btn-ink);
+}
+
+@media only screen and (min-width: 810px) and (max-width: 1450px) {
+    .banner-title {
+        font-size: 28px;
+    }
+
+    .banner-cta {
+        min-width: 0;
+        height: 48px;
+        font-size: 12px;
+    }
+}
+
+@media only screen and (min-width: 300px) and (max-width: 809.9px) {
+    #footer-banner {
+        border-radius: 6px;
+    }
+
+    .banner-title {
+        font-size: 24px;
+    }
+
+    .banner-cta {
+        font-size: 12px;
+    }
+}
+
+/* ---------- Footer ---------- */
+/* One footer for every framework, matching the demos landing page: it spans the
+   full width from the sidebar edge, with the links on the left and the copyright
+   on the right. Each sample browser pads its content differently, so its
+   main-content styles set --ej-footer-bleed-left / --ej-footer-bleed-right to that
+   padding and the negative margins below cancel it. */
+
+.ej-lp-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    float: none;
+    box-sizing: border-box;
+    width: auto;
+    margin: 16px calc(-1 * var(--ej-footer-bleed-right, 0px)) 0 calc(-1 * var(--ej-footer-bleed-left, 0px));
+    padding: 18px 24px;
+    font-family: var(--bd-font);
+    font-size: 14px;
+    background-color: var(--bd-bg);
+    border-top: 1px solid var(--bd-line);
+}
+
+.ej-lp-footer .ej-lp-footer-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+    margin: 0;
+    padding: 0;
+}
+
+.ej-lp-footer .ej-lp-footer-links a {
+    display: inline;
+    margin: 0;
+    color: var(--bd-ink-3);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+    text-decoration: none;
+}
+
+.ej-lp-footer .ej-lp-footer-links a:hover,
+.ej-lp-footer .ej-lp-footer-links a:focus {
+    color: var(--bd-ink);
+    text-decoration: none;
+}
+
+.ej-lp-footer .ej-lp-footer-copyright {
+    display: block;
+    float: none;
+    margin: 0;
+    padding: 0;
+    color: var(--bd-ink-3);
+    font-size: 13px;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+/* The selectors below repeat the containers used by the older footer rules so
+   they win over them at the same specificity. */
+@media only screen and (max-width: 1095px) {
+    .ej-lp-footer .ej-lp-footer-links {
+        display: none;
+    }
+
+    .ej-main-child-content .ej-lp-footer,
+    .ej-main-body-content .ej-lp-footer {
+        display: flex;
+        justify-content: flex-start;
+    }
+
+    .ej-main-child-content .ej-lp-footer .ej-lp-footer-copyright,
+    .ej-main-body-content .ej-lp-footer .ej-lp-footer-copyright {
+        float: none;
+        padding: 0;
+        line-height: 1.4;
+        white-space: normal;
+    }
+}
+
+@media only screen and (max-width: 560px) {
+    .ej-main-child-content .ej-lp-footer,
+    .ej-main-body-content .ej-lp-footer {
+        padding: 16px;
+    }
+}
+
+/* =====================================================================
+ * Framework variants
+ * The React / Angular / JavaScript sample browsers use slightly different
+ * markup for the same chrome. Selectors below are inert where the markup
+ * is absent, so this file can be shared unchanged across every repo.
+ * ===================================================================== */
+
+/* ---------- Header: tab-style framework switcher ---------- */
+
+.ej-sb-header .ej-sb-left-side .framework {
+    font-family: var(--bd-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--bd-ink-3);
+}
+
+.ej-sb-header .ej-sb-left-side .ej-sb-header-divider {
+    background-color: var(--bd-line);
+}
+
+.ej-sb-header .ej-sb-left-side .ej-sb-framework-tabs {
+    padding: 3px;
+    gap: 2px;
+    border-radius: 8px;
+    background: var(--bd-bg);
+    border: 1px solid var(--bd-line);
+    box-shadow: none;
+}
+
+.ej-sb-header .ej-sb-left-side .ej-sb-framework-tab {
+    padding: 7px 12px;
+    border-radius: 6px;
+    font-family: var(--bd-font);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--bd-ink-2);
+    box-shadow: none;
+    transform: none;
+}
+
+.ej-sb-header .ej-sb-left-side .ej-sb-framework-tab:hover {
+    background: var(--bd-soft);
+    color: var(--bd-ink);
+    box-shadow: none;
+    transform: none;
+}
+
+.ej-sb-header .ej-sb-left-side .ej-sb-framework-tab.active {
+    background: var(--bd-accent-soft);
+    color: var(--bd-accent-ink);
+    font-weight: 500;
+    box-shadow: inset 0 0 0 1px rgb(255 72 0 / 25%);
+    transform: none;
+}
+
+.ej-sb-header .ej-sb-right-side a.ej-sb-button {
+    height: 38px;
+    padding: 0 16px;
+    border-radius: 4px;
+    font-family: var(--bd-font);
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    box-shadow: none;
+}
+
+.ej-sb-header .ej-sb-right-side a.ej-sb-button.nav-link.product-detail {
+    color: var(--bd-ink);
+    background-color: var(--bd-bg);
+    border: 1px solid var(--bd-line-2);
+}
+
+.ej-sb-header .ej-sb-right-side a.ej-sb-button.nav-link.product-detail:hover {
+    color: var(--bd-ink);
+    background-color: var(--bd-bg);
+    border-color: var(--bd-ink-3);
+}
+
+.ej-sb-header .ej-sb-right-side a.ej-sb-button.nav-link.try-it-free {
+    color: var(--bd-btn-ink);
+    background-color: var(--bd-btn);
+    border: 1px solid var(--bd-btn);
+}
+
+.ej-sb-header .ej-sb-right-side a.ej-sb-button.nav-link.try-it-free:hover {
+    color: var(--bd-btn-ink);
+    background-color: var(--bd-btn-hover);
+    border-color: var(--bd-btn-hover);
+}
+
+/* ---------- Sidebar: card-link variant ---------- */
+
+.ej-sidebar-content {
+    font-family: var(--bd-font);
+    background-color: var(--bd-bg);
+}
+
+.ej-sidebar-content .ej-sb-home {
+    border-radius: 6px;
+    background-color: var(--bd-bg);
+    border: 1px solid var(--bd-line);
+}
+
+.ej-sidebar-content .ej-sb-home::before,
+.ej-sidebar-content .ej-sb-home .ej-sb-home-text {
+    color: var(--bd-ink);
+    opacity: 1;
+}
+
+.ej-sidebar-content .ej-sb-home .ej-sb-home-text {
+    font-family: var(--bd-font);
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.ej-sidebar-content .ej-sb-home:hover,
+.ej-sidebar-content .ej-sb-home:focus-visible {
+    background: var(--bd-soft);
+    border-color: var(--bd-line-2);
+}
+
+.ej-sidebar-content .ej-sb-toc .ej-sb-toc-card {
+    background-color: var(--bd-bg);
+    border: 1px solid var(--bd-line);
+    border-radius: 6px;
+    box-shadow: none;
+}
+
+.ej-sidebar-content .ej-sb-toc .ej-sb-toc-card:hover {
+    border-color: var(--bd-line-2);
+    box-shadow: var(--bd-card-shadow);
+    transform: none;
+}
+
+.ej-sidebar-content .ej-sb-toc .ej-sb-toc-card.toc-selected {
+    background-color: var(--bd-soft);
+    border: 1px solid var(--bd-ink);
+}
+
+.ej-sidebar-content .ej-sb-toc .ej-sb-toc-card.toc-selected::before {
+    background-color: var(--bd-accent);
+    border-radius: 0 3px 3px 0;
+}
+
+.ej-sidebar-content .ej-sb-toc .ej-sb-toc-card .ej-sb-toc-title,
+.ej-sidebar-content .ej-sb-toc .ej-sb-toc-card.toc-selected .ej-sb-toc-title {
+    font-family: var(--bd-font);
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--bd-ink);
+}
+
+.ej-sidebar-content .ej-sb-toc .ej-sb-toc-card .ej-status-label {
+    height: 18px;
+    top: 6px;
+    right: 6px;
+    width: auto;
+    padding: 0 6px;
+    border-radius: 4px;
+    font-family: var(--bd-mono);
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    line-height: 18px;
+    text-transform: uppercase;
+}
+
+.ej-sidebar-content .ej-sb-toc .ej-sb-toc-card .ej-status-label::before {
+    display: none;
+}
+
+.ej-sidebar-content .ej-sb-toc .ej-sb-toc-card .ej-status-label.ej-new {
+    width: auto;
+    padding: 0 6px;
+    background-color: var(--bd-accent-ink);
+}
+
+.ej-sidebar-content .ej-sb-toc .ej-sb-toc-card .ej-status-label.ej-updated {
+    width: auto;
+    padding: 0 6px;
+    background-color: var(--bd-ink);
+}
+
+/* ---------- Main content: title badge, tabs, nav buttons ---------- */
+
+.ej-main-body-content {
+    background-color: var(--bd-band);
+}
+
+.ej-main-body-content .ej-category-badge {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    background-color: var(--bd-bg);
+    color: var(--bd-ink-2);
+    border: 1px solid var(--bd-line);
+    border-radius: 4px;
+    font-family: var(--bd-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.ej-main-body-content .ej-nav-header .ej-nav-item a.active,
+.ej-main-body-content .ej-nav-header .ej-nav-item a.active .ej-sb-icons::before {
+    color: var(--bd-ink) !important;
+    border-color: var(--bd-ink);
+}
+
+.ej-main-body-content #parentTab .ej-sb-icons,
+.ej-main-body-content #parentTab .ej-demo-icon:before,
+.ej-main-body-content #parentTab .ej-source-icon:before,
+.ej-main-body-content #parentTab .ej-description-icon:before {
+    color: inherit;
+}
+
+.ej-main-body-content #parentTab .ej-nav .new-tab-btn-container,
+.ej-main-body-content #parentTab .ej-nav .new-tab {
+    background-color: var(--bd-bg);
+    border: 1px solid var(--bd-line);
+    border-radius: 8px;
+    box-shadow: none;
+}
+
+.ej-main-body-content #parentTab .ej-nav .vertical-divider {
+    background-color: var(--bd-line);
+}
+
+.ej-main-body-content #parentTab .ej-nav .new-tab .ej-nav-new {
+    color: var(--bd-ink-2);
+}
+
+.ej-main-body-content #childTabContainer .tab-pane {
+    background-color: var(--bd-code-bg);
+    border-radius: 6px;
+}
+
+/* ---------- CTA banner: content/check variant ---------- */
+
+#footer-banner .banner-content {
+    font-family: var(--bd-font);
+}
+
+#footer-banner .banner-title {
+    font-family: var(--bd-font);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--bd-btn-ink);
+}
+
+#footer-banner .banner-feature {
+    color: var(--bd-muted);
+}
+
+/* Ticks: React uses a text check, JavaScript an icon-font glyph; ASP.NET Core draws
+   them with pseudo-element bars (styled by .banner-feature .tick-mark above). */
+#footer-banner .banner-check,
+#footer-banner .tick-mark {
+    color: var(--bd-accent);
+}
+
+#footer-banner .banner-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    padding: 0 22px;
+    line-height: 1;
+    box-sizing: border-box;
+    background-color: var(--bd-bg);
+    color: var(--bd-ink);
+    font-family: var(--bd-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border-radius: 4px;
+    box-shadow: none;
+    text-decoration: none;
+}
+
+#footer-banner .banner-cta:hover {
+    background-color: var(--bd-soft);
+    color: var(--bd-ink);
+    box-shadow: none;
+    transform: none;
+}
+
+@media only screen and (max-width: 480px) {
+    #footer-banner .banner-cta {
+        display: flex;
+        width: 100%;
+        max-width: 280px;
+        height: 48px;
+        padding: 0 20px;
+        margin: 0 auto;
+    }
+}
+
+/* =====================================================================
+ * Angular variant (nested component SCSS). Angular repos import this file
+ * at the end of each chrome component's stylesheet, so these selectors are
+ * written at the same depth as the component styles they override.
+ * ===================================================================== */
+
+:root {
+    --font-family: var(--bd-font);
+}
+
+/* Header */
+.ej-sb-header .ej-sb-left-side .ej-sb-divider {
+    border-left-color: var(--bd-line);
+}
+
+.ej-sb-header .ej-sb-left-side .ej-sb-framework-group .ej-sb-framework-label {
+    font-family: var(--bd-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--bd-ink-3);
+}
+
+.ej-sb-header .ej-sb-left-side .ej-sb-framework-group .ej-sb-framework-switcher {
+    padding: 3px;
+    gap: 2px;
+    border-radius: 8px;
+    background: var(--bd-bg);
+    border: 1px solid var(--bd-line);
+    box-shadow: none;
+}
+
+.ej-sb-header .ej-sb-left-side .ej-sb-framework-group .ej-sb-framework-switcher .br-header-nav-link {
+    padding: 7px 12px;
+    border-radius: 6px;
+    font-family: var(--bd-font);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--bd-ink-2);
+    box-shadow: none;
+    transform: none;
+    text-decoration: none;
+}
+
+.ej-sb-header .ej-sb-left-side .ej-sb-framework-group .ej-sb-framework-switcher .br-header-nav-link:hover {
+    color: var(--bd-ink);
+    background: var(--bd-soft);
+    box-shadow: none;
+    transform: none;
+}
+
+.ej-sb-header .ej-sb-left-side .ej-sb-framework-group .ej-sb-framework-switcher .br-header-nav-link.active,
+.ej-sb-header .ej-sb-left-side .ej-sb-framework-group .ej-sb-framework-switcher .br-header-nav-link.active:hover {
+    color: var(--bd-accent-ink);
+    background: var(--bd-accent-soft);
+    font-weight: 500;
+    box-shadow: inset 0 0 0 1px rgb(255 72 0 / 25%);
+    transform: none;
+}
+
+.ej-sb-header .ej-sb-right-side a.ej-sb-button.product-detail {
+    color: var(--bd-ink);
+    background: var(--bd-bg);
+    border: 1px solid var(--bd-line-2);
+    border-radius: 4px;
+    font-family: var(--bd-font);
+    font-weight: 500;
+}
+
+.ej-sb-header .ej-sb-right-side a.ej-sb-button.product-detail:hover {
+    color: var(--bd-ink);
+    background: var(--bd-bg);
+    border-color: var(--bd-ink-3);
+    transform: none;
+}
+
+.ej-sb-header .ej-sb-right-side a.ej-sb-button.try-it-free {
+    color: var(--bd-btn-ink);
+    background: var(--bd-btn);
+    border: 1px solid var(--bd-btn);
+    border-radius: 4px;
+    font-family: var(--bd-font);
+    font-weight: 500;
+}
+
+.ej-sb-header .ej-sb-right-side a.ej-sb-button.try-it-free:hover {
+    color: var(--bd-btn-ink);
+    background: var(--bd-btn-hover);
+    border: 1px solid var(--bd-btn-hover);
+    transform: none;
+}
+
+/* Sidebar */
+.ej-sidebar-content .ej-sb-home-card {
+    background-color: var(--bd-bg);
+    border: 1px solid var(--bd-line);
+    border-radius: 6px;
+    box-shadow: none;
+}
+
+.ej-sidebar-content .ej-sb-home-card:hover {
+    background-color: var(--bd-soft);
+    border-color: var(--bd-line-2);
+    box-shadow: none;
+}
+
+.ej-sidebar-content .ej-sb-home-card:active {
+    background-color: var(--bd-soft);
+}
+
+.ej-sidebar-content .ej-sb-home-card .ej-sb-home-icon {
+    background-color: var(--bd-ink);
+}
+
+.ej-sidebar-content .ej-sb-home-card .ej-sb-home-label {
+    font-family: var(--bd-font);
+    font-weight: 500;
+    color: var(--bd-ink);
+}
+
+.ej-sidebar-content .ej-sb-toc .ej-sb-toc-card:focus {
+    border-color: var(--bd-ink-3);
+    box-shadow: 0 0 0 2px var(--bd-line);
+}
+
+.ej-sidebar-content .ej-sb-toc .ej-sb-toc-card.toc-selected {
+    box-shadow: none;
+}
+
+.ej-sidebar-content .ej-sb-toc .ej-sb-toc-card.toc-selected .ej-sb-toc-indicator {
+    background-color: var(--bd-accent);
+}
+
+/* Main content */
+.ej-main-body-content .ej-header-wrapper {
+    font-family: var(--bd-font);
+}
+
+.ej-main-body-content .ej-header-wrapper .ej-title {
+    font-family: var(--bd-font);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--bd-ink);
+}
+
+.ej-main-body-content .ej-header-wrapper .ej-category-pill {
+    color: var(--bd-ink-2);
+    background-color: var(--bd-bg);
+    border: 1px solid var(--bd-line);
+    border-radius: 4px;
+    font-family: var(--bd-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.ej-main-body-content .ej-header-wrapper .ej-meta-description {
+    color: var(--bd-ink-2);
+}
+
+.ej-main-body-content .ej-tab-content #source .tab-pane {
+    border-radius: 6px;
+}
+
+.ej-main-body-content #parentTab .ej-nav-prev-next {
+    background-color: var(--bd-bg);
+    border: 1px solid var(--bd-line);
+    border-radius: 8px;
+    box-shadow: none;
+}
+
+.ej-main-body-content #parentTab .ej-nav-prev-next:hover {
+    border-color: var(--bd-line-2);
+    box-shadow: none;
+}
+
+.ej-main-body-content #parentTab .ej-nav-divider {
+    background-color: var(--bd-line);
+}
+
+.ej-main-body-content #parentTab .ej-nav-btn {
+    color: var(--bd-ink-2);
+}
+
+.ej-main-body-content #parentTab .ej-nav-btn:hover {
+    color: var(--bd-ink);
+    background-color: var(--bd-soft);
+    border-radius: 6px;
+}
+
+.ej-main-body-content #parentTab .ej-nav-btn:focus-visible {
+    color: var(--bd-ink);
+    box-shadow: 0 0 0 2px var(--bd-line-2);
+}
+
+.ej-main-body-content #parentTab .ej-nav-btn.ej-nav-new {
+    color: var(--bd-ink-2);
+    background-color: var(--bd-bg);
+    border: 1px solid var(--bd-line);
+    border-radius: 8px;
+    box-shadow: none;
+}
+
+.ej-main-body-content #parentTab .ej-nav-btn.ej-nav-new:hover {
+    color: var(--bd-ink);
+    background-color: var(--bd-soft);
+    border-color: var(--bd-line-2);
+    box-shadow: none;
+}
+
+/* CTA banner */
+.ej-main-body-content .banner-content {
+    font-family: var(--bd-font);
+}
+
+.ej-main-body-content .banner-title {
+    font-family: var(--bd-font);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--bd-btn-ink);
+}
+
+.ej-main-body-content .feature-item {
+    font-weight: 400;
+    color: var(--bd-muted);
+}
+
+.ej-main-body-content .feature-icon {
+    color: var(--bd-accent);
+}
+
+.ej-main-body-content .free-trial-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    padding: 0 22px;
+    line-height: 1;
+    box-sizing: border-box;
+    background-color: var(--bd-bg);
+    color: var(--bd-ink);
+    font-family: var(--bd-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 4px;
+    box-shadow: none;
+}
+
+.ej-main-body-content .free-trial-btn:hover {
+    background-color: var(--bd-soft);
+    color: var(--bd-ink);
+    transform: none;
+}
+
+/* =====================================================================
+ * Blazor variant (br-header markup, nav-action buttons, free-trial CTA)
+ * ===================================================================== */
+
+/* Header */
+.br-header {
+    font-family: var(--bd-font);
+    color: var(--bd-ink);
+    background-color: var(--bd-bg);
+    border-bottom: 1px solid var(--bd-line);
+    box-shadow: none;
+}
+
+.br-hamburger {
+    border-radius: 6px;
+}
+
+.br-hamburger:hover {
+    background-color: var(--bd-soft);
+}
+
+.br-hamburger-line {
+    background-color: var(--bd-ink);
+}
+
+.br-header-separator {
+    background-color: var(--bd-line);
+}
+
+.br-framework-label {
+    font-family: var(--bd-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--bd-ink-3);
+}
+
+.br-framework-list {
+    padding: 3px;
+    gap: 2px;
+    border-radius: 8px;
+    background: var(--bd-bg);
+    border: 1px solid var(--bd-line);
+    box-shadow: none;
+}
+
+.br-framework-link {
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--bd-ink-2);
+    box-shadow: none;
+}
+
+.br-framework-link:hover {
+    color: var(--bd-ink);
+    background-color: var(--bd-soft);
+    box-shadow: none;
+}
+
+.br-framework-link.active {
+    color: var(--bd-accent-ink);
+    background-color: var(--bd-accent-soft);
+    box-shadow: inset 0 0 0 1px rgb(255 72 0 / 25%);
+}
+
+.br-btn {
+    font-family: var(--bd-font);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    border-radius: 4px;
+    box-shadow: none;
+}
+
+.br-btn-outline {
+    color: var(--bd-ink);
+    background-color: var(--bd-bg);
+    border-color: var(--bd-line-2);
+}
+
+.br-btn-outline:hover {
+    color: var(--bd-ink);
+    background-color: var(--bd-bg);
+    border-color: var(--bd-ink-3);
+}
+
+.br-btn-primary {
+    color: var(--bd-btn-ink);
+    background-color: var(--bd-btn);
+    border-color: var(--bd-btn);
+}
+
+.br-btn-primary:hover {
+    color: var(--bd-btn-ink);
+    background-color: var(--bd-btn-hover);
+    border-color: var(--bd-btn-hover);
+}
+
+/* Sidebar home button */
+.ej-sidebar-content .ej-sb-home:hover,
+.ej-sidebar-content .ej-sb-home:hover .ej-sb-home-text {
+    color: var(--bd-ink);
+}
+
+/* Tabs and nav actions */
+.ej-main-body-content .ej-nav-header .ej-nav-item a[aria-selected="true"],
+.ej-main-body-content .ej-nav-header .ej-nav-item a[aria-selected="true"] .ej-sb-icons {
+    color: var(--bd-ink);
+    border-bottom-color: var(--bd-ink);
+}
+
+.ej-main-body-content .ej-nav-actions {
+    padding: 3px;
+    gap: 2px;
+    border: 1px solid var(--bd-line);
+    border-radius: 8px;
+    background-color: var(--bd-bg);
+}
+
+.ej-main-body-content .ej-nav-action {
+    width: 34px;
+    height: 30px;
+    border-radius: 6px;
+    color: var(--bd-ink-2);
+}
+
+.ej-main-body-content .ej-nav-action:hover,
+.ej-main-body-content .ej-nav-action:focus {
+    background-color: var(--bd-soft);
+    color: var(--bd-ink);
+}
+
+.ej-main-body-content .ej-nav-divider {
+    background-color: var(--bd-line);
+}
+
+/* CTA banner */
+#footer-banner > .banner-header,
+.banner-header {
+    font-family: var(--bd-font);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--bd-btn-ink);
+}
+
+.banner-check::before,
+.banner-check::after {
+    background-color: var(--bd-accent);
+}
+
+.free-trial {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    padding: 0 22px;
+    line-height: 1;
+    box-sizing: border-box;
+    background-color: var(--bd-bg);
+    color: var(--bd-ink);
+    font-family: var(--bd-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border-radius: 4px;
+    box-shadow: none;
+}
+
+.free-trial:hover,
+.free-trial:focus {
+    background-color: var(--bd-soft);
+    color: var(--bd-ink);
+    transform: none;
+}
+
+/* =====================================================================
+ * JavaScript variant (fw-pill switcher, secondary header, banner)
+ * ===================================================================== */
+
+/* Header */
+.ej-framework-selector {
+    border-left-color: var(--bd-line);
+}
+
+.ej-fw-label {
+    font-family: var(--bd-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--bd-ink-3);
+}
+
+.ej-fw-pills {
+    padding: 3px;
+    gap: 2px;
+    border-radius: 8px;
+    background: var(--bd-bg);
+    border: 1px solid var(--bd-line);
+    box-shadow: none;
+}
+
+.ej-fw-pill {
+    padding: 7px 12px;
+    border-radius: 6px;
+    font-family: var(--bd-font);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--bd-ink-2);
+}
+
+.ej-fw-pill:hover {
+    color: var(--bd-ink);
+    background: var(--bd-soft) !important;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+.ej-fw-pill.active,
+.ej-fw-pill.active:hover {
+    color: var(--bd-accent-ink);
+    background: var(--bd-accent-soft) !important;
+    font-weight: 500;
+    transform: none !important;
+    box-shadow: inset 0 0 0 1px rgb(255 72 0 / 25%) !important;
+}
+
+.ej-sb-header .ej-sb-right-side a.ej-sb-button.request-demo {
+    color: var(--bd-ink);
+    background-color: var(--bd-bg);
+    border: 1px solid var(--bd-line-2);
+    border-radius: 4px;
+}
+
+.ej-sb-header .ej-sb-right-side a.ej-sb-button.request-demo:hover {
+    color: var(--bd-ink);
+    background-color: var(--bd-bg);
+    border-color: var(--bd-ink-3);
+}
+
+/* Secondary header: title, badge, sample nav, tabs */
+.ej-secondary-header .ej-title {
+    font-family: var(--bd-font);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--bd-ink);
+}
+
+.ej-secondary-header .ej-category-badge {
+    color: var(--bd-ink-2);
+    background: var(--bd-bg);
+    border: 1px solid var(--bd-line);
+    border-radius: 4px;
+    font-family: var(--bd-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.ej-secondary-header .ej-meta-description {
+    color: var(--bd-ink-2);
+}
+
+.ej-secondary-header .ej-sample-nav {
+    color: var(--bd-ink-2);
+    background: var(--bd-bg);
+    border: 1px solid var(--bd-line);
+    border-radius: 8px;
+}
+
+.ej-secondary-header .ej-sample-nav .ej-nav-sub-item {
+    border-radius: 6px;
+    color: var(--bd-ink-2);
+}
+
+.ej-secondary-header .ej-sample-nav .ej-nav-sub-item:hover,
+.ej-secondary-header .ej-sample-nav .ej-nav-sub-item:focus-visible {
+    color: var(--bd-ink);
+    background: var(--bd-soft);
+}
+
+.ej-secondary-header .ej-nav-divider {
+    background: var(--bd-line);
+}
+
+.ej-secondary-header .ej-nav-new {
+    border-radius: 8px;
+    border: 1px solid var(--bd-line);
+    background: var(--bd-bg);
+    color: var(--bd-ink-2);
+    box-shadow: none;
+}
+
+.ej-secondary-header .ej-nav-new:hover,
+.ej-secondary-header .ej-nav-new:focus-visible {
+    color: var(--bd-ink);
+    background: var(--bd-soft);
+    border-color: var(--bd-line-2);
+    box-shadow: none;
+}
+
+.ej-secondary-header .ej-nav-header .ej-nav-item a,
+#parentTabContainer .ej-nav-header .ej-nav-item a {
+    font-family: var(--bd-font);
+    font-weight: 500;
+    color: var(--bd-ink-3);
+}
+
+.ej-secondary-header .ej-nav-header .ej-nav-item a:hover,
+#parentTabContainer .ej-nav-header .ej-nav-item a:hover {
+    color: var(--bd-ink);
+}
+
+.ej-secondary-header .ej-nav-header .ej-nav-item a.active,
+#parentTabContainer .ej-nav-header .ej-nav-item a.active {
+    color: var(--bd-ink);
+    border-color: var(--bd-ink);
+}
+
+/* CTA banner */
+#footer-banner .header {
+    font-family: var(--bd-font);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--bd-btn-ink);
+}
+
+#footer-banner .cnt-text {
+    color: var(--bd-muted);
+}
+
+#footer-banner .free-trial {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    padding: 0 22px;
+    line-height: 1;
+    box-sizing: border-box;
+    background-color: var(--bd-bg);
+    color: var(--bd-ink);
+    font-family: var(--bd-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border-radius: 4px;
+    box-shadow: none;
+}
+
+#footer-banner .free-trial:hover {
+    background: var(--bd-soft);
+    color: var(--bd-ink);
+    transform: none;
+}

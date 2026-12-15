@@ -22,6 +22,7 @@
             designerInst = $('#reportdesigner').data('boldReportDesigner')
             let reportName = getReportName();
             designerInst.setModel({
+                aiAssistSettings: { enable: true },
                 reportType: 'RDLC',
                 previewReport: previewReport,
                 previewOptions: {

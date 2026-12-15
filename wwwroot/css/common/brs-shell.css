@@ -1,0 +1,836 @@
+/*
+ * Bold Reports sample-browser shell (header + sidebar Home + sidebar scrollbar).
+ * This file MUST be byte-identical in every framework repo
+ * (aspnet-core, blazor, angular, react, javascript). Edit it in one place and copy it.
+ * Load it LAST, after website-theme.css and all framework CSS.
+ * Colors come from the CSS variables defined in website-theme.css (--bd-*).
+ */
+
+/* ---------- Header ---------- */
+.brs-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    height: 64px;
+    box-sizing: border-box;
+    background-color: var(--bd-bg);
+    border-bottom: 1px solid var(--bd-line);
+    font-family: var(--bd-font);
+}
+
+.brs-header .brs-header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    height: 100%;
+    padding: 0 16px;
+    box-sizing: border-box;
+}
+
+.brs-header .brs-header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+/* Hamburger: pure CSS bars, no icon font */
+.brs-header .brs-hamburger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    cursor: pointer;
+}
+
+.brs-header .brs-hamburger:hover,
+.brs-header .brs-hamburger:focus-visible {
+    background-color: var(--bd-soft);
+}
+
+.brs-header .brs-hamburger:focus-visible {
+    outline: 2px solid var(--bd-ink-3);
+    outline-offset: 1px;
+}
+
+.brs-header .brs-hamburger-bars,
+.brs-header .brs-hamburger-bars::before,
+.brs-header .brs-hamburger-bars::after {
+    display: block;
+    width: 18px;
+    height: 2px;
+    border-radius: 1px;
+    background-color: var(--bd-ink);
+}
+
+.brs-header .brs-hamburger-bars {
+    position: relative;
+}
+
+.brs-header .brs-hamburger-bars::before,
+.brs-header .brs-hamburger-bars::after {
+    content: "";
+    position: absolute;
+    left: 0;
+}
+
+.brs-header .brs-hamburger-bars::before {
+    top: -6px;
+}
+
+.brs-header .brs-hamburger-bars::after {
+    top: 6px;
+}
+
+/* Logo: same size as the landing page */
+.brs-header .brs-logo {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    text-decoration: none;
+}
+
+.brs-header .brs-logo img {
+    display: block;
+    height: 30px;
+    width: auto;
+    max-width: none;
+}
+
+/* Framework switcher */
+.brs-header .brs-nav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.brs-header .brs-nav-label {
+    margin: 0;
+    padding-left: 16px;
+    border-left: 1px solid var(--bd-line);
+    color: var(--bd-ink-3);
+    font-family: var(--bd-mono);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.brs-header .brs-nav-list {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    margin: 0;
+    padding: 3px;
+    list-style: none;
+    border: 1px solid var(--bd-line);
+    border-radius: 8px;
+    background: var(--bd-bg);
+}
+
+.brs-header .brs-nav-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 12px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    color: var(--bd-ink-2);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.2s var(--bd-ease), color 0.2s var(--bd-ease);
+}
+
+.brs-header .brs-nav-link:hover,
+.brs-header .brs-nav-link:focus-visible {
+    background-color: var(--bd-soft);
+    color: var(--bd-ink);
+    text-decoration: none;
+}
+
+.brs-header .brs-nav-link.is-active {
+    background: var(--bd-accent-soft);
+    border-color: rgb(255 72 0 / 25%);
+    color: var(--bd-accent-ink);
+    cursor: default;
+}
+
+/* Pricing / Try it Free: same as the landing page */
+.brs-header .brs-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.brs-header .brs-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 38px;
+    padding: 0 16px;
+    box-sizing: border-box;
+    border-radius: 4px;
+    font-family: var(--bd-font);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    text-transform: none;
+    white-space: nowrap;
+    box-shadow: none;
+    cursor: pointer;
+    transition: background-color 0.2s var(--bd-ease), color 0.2s var(--bd-ease), border-color 0.2s var(--bd-ease);
+}
+
+.brs-header .brs-btn-outline {
+    background-color: var(--bd-bg);
+    border: 1px solid var(--bd-line-2);
+    color: var(--bd-ink);
+}
+
+.brs-header .brs-btn-outline:hover,
+.brs-header .brs-btn-outline:focus-visible {
+    border-color: var(--bd-ink-3);
+    color: var(--bd-ink);
+    text-decoration: none;
+}
+
+.brs-header .brs-btn-primary {
+    background-color: var(--bd-btn);
+    border: 1px solid transparent;
+    color: var(--bd-btn-ink);
+}
+
+.brs-header .brs-btn-primary:hover,
+.brs-header .brs-btn-primary:focus-visible {
+    background-color: color-mix(in srgb, var(--bd-btn) 82%, var(--bd-bg));
+    color: var(--bd-btn-ink);
+    text-decoration: none;
+}
+
+/* ---------- Sidebar ---------- */
+/* Add .brs-sidebar-scroll to the element that actually scrolls the sample list.
+ * Same scrollbar as the live ASP.NET Core sample browser: the browser's thin scrollbar with a light thumb
+ * on a transparent track (Chrome, Edge, Firefox). The ::-webkit-scrollbar rules only apply in browsers
+ * without scrollbar-width / scrollbar-color support (older Safari). */
+.brs-sidebar-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: var(--bd-line-2) transparent;
+}
+
+.brs-sidebar-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+
+.brs-sidebar-scroll::-webkit-scrollbar-thumb {
+    background-color: var(--bd-line-2);
+    border-radius: 999px;
+}
+
+.brs-sidebar-scroll::-webkit-scrollbar-track {
+    background-color: transparent;
+}
+
+.brs-home {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    height: 44px;
+    margin: 0 0 12px;
+    padding: 0 12px;
+    box-sizing: border-box;
+    border: 1px solid var(--bd-line);
+    border-radius: 6px;
+    background-color: var(--bd-bg);
+    color: var(--bd-ink);
+    font-family: var(--bd-font);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+    /* Keep Home pinned at the top of the sidebar while the sample list scrolls. */
+    position: sticky;
+    top: 12px;
+    z-index: 3;
+}
+
+/* Give the pinned Home button a solid, full-width band (sidebar padding + gaps above and below)
+   so cards scroll cleanly underneath instead of showing around it. */
+.brs-home {
+    box-shadow: 0 0 0 8px var(--bd-bg);
+}
+
+/* When Home is a direct child of the scrolling sidebar, that element's own top padding already offsets it. */
+.brs-sidebar-scroll > .brs-home {
+    top: 0;
+}
+
+.brs-home::before,
+.brs-home::after {
+    content: "";
+    position: absolute;
+    left: -9px;
+    right: -9px;
+    height: 12px;
+    background-color: var(--bd-bg);
+    pointer-events: none;
+}
+
+.brs-home::before {
+    bottom: calc(100% + 1px);
+}
+
+.brs-home::after {
+    top: calc(100% + 1px);
+}
+
+.brs-home:hover,
+.brs-home:focus-visible {
+    background-color: var(--bd-soft);
+    border-color: var(--bd-line-2);
+    color: var(--bd-ink);
+    text-decoration: none;
+}
+
+.brs-home svg {
+    display: block;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    fill: currentColor;
+}
+
+/* Trim the label to its capital letters so it centres optically with the icon at every zoom level. */
+.brs-home span {
+    display: block;
+    text-box: trim-both cap alphabetic;
+}
+
+/* ---------- Dropdowns ----------
+   The component theme sets a bare "Inter" (no fallback) on its controls; use the site font stack instead. */
+.e-ddl.e-control,
+.e-ddl.e-input-group,
+.e-ddl.e-input-group input.e-input,
+.e-ddl.e-input-group.e-control-wrapper input.e-input,
+.e-multiselect.e-input-group,
+.e-multiselect .e-multi-select-wrapper input[type=text],
+.e-multiselect.e-filled .e-multi-select-wrapper input[type=text],
+.e-ddl.e-popup,
+.e-popup.e-ddl .e-dropdownbase.e-nodata,
+.e-dropdownbase .e-list-item,
+.e-dropdownbase .e-list-group-item,
+.e-ddl.e-popup.e-multiselect-group .e-list-group-item,
+.e-dropdown-btn,
+.e-dropdown-popup,
+.e-dropdown-popup ul .e-item {
+    font-family: var(--bd-font);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1200px) {
+    .brs-header .brs-btn {
+        padding: 0 14px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .brs-header .brs-nav-label {
+        display: none;
+    }
+}
+
+@media (max-width: 900px) {
+    .brs-header .brs-nav {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .brs-header .brs-logo img {
+        height: 26px;
+    }
+
+    .brs-header .brs-btn {
+        height: 34px;
+        padding: 0 12px;
+    }
+
+    .brs-header .brs-btn-outline {
+        display: none;
+    }
+}
+
+@media (max-width: 560px) {
+    .brs-header .brs-header-inner {
+        padding: 0 12px;
+        gap: 8px;
+    }
+
+    .brs-header .brs-header-left {
+        gap: 8px;
+    }
+
+    .brs-header .brs-logo img {
+        height: 24px;
+    }
+
+    .brs-header .brs-btn {
+        height: 32px;
+        padding: 0 10px;
+        font-size: 13px;
+    }
+}
+
+/* ---------- Sample page head: title, description, Demo/Source tabs, prev/next/open ---------- */
+.brs-sample-head {
+    padding: 24px 32px 0;
+    box-sizing: border-box;
+    font-family: var(--bd-font);
+}
+
+.brs-sample-head .brs-sample-title {
+    margin: 0 0 8px;
+    padding: 0;
+    color: var(--bd-ink);
+    font-family: var(--bd-font);
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+}
+
+.brs-sample-head .brs-sample-desc {
+    max-width: 960px;
+    margin: 0;
+    padding: 0;
+    color: var(--bd-ink-2);
+    font-family: var(--bd-font);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+.brs-sample-tabbar {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 20px 32px 0;
+    border-bottom: 1px solid var(--bd-line);
+    font-family: var(--bd-font);
+}
+
+.brs-sample-tabbar .brs-tabs {
+    display: flex;
+    align-items: flex-end;
+    gap: 24px;
+}
+
+.brs-sample-tabbar .brs-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 -1px;
+    padding: 10px 2px 12px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: var(--bd-ink-2);
+    font-family: var(--bd-font);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.brs-sample-tabbar .brs-tab:hover,
+.brs-sample-tabbar .brs-tab:focus-visible {
+    color: var(--bd-ink);
+}
+
+.brs-sample-tabbar .brs-tab.is-active {
+    border-bottom-color: var(--bd-ink);
+    color: var(--bd-ink);
+}
+
+.brs-sample-tabbar .brs-tab svg,
+.brs-sample-tabbar .brs-icon-btn svg {
+    display: block;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.brs-sample-tabbar .brs-sample-nav {
+    display: flex;
+    align-items: center;
+    /* No gap: prev, next and open-in-new-tab read as one joined control, as on the live site. */
+    gap: 0;
+    padding-bottom: 8px;
+}
+
+.brs-sample-tabbar .brs-sample-nav-group {
+    display: inline-flex;
+    overflow: hidden;
+    border: 1px solid var(--bd-line);
+    border-radius: 6px 0 0 6px;
+    background: var(--bd-bg);
+}
+
+.brs-sample-tabbar .brs-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 34px;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    border: 0;
+    background: var(--bd-bg);
+    color: var(--bd-ink);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.brs-sample-tabbar .brs-sample-nav-group .brs-icon-btn + .brs-icon-btn {
+    border-left: 1px solid var(--bd-line);
+}
+
+.brs-sample-tabbar .brs-icon-btn.brs-icon-btn-solo {
+    height: 36px;
+    border: 1px solid var(--bd-line);
+    border-left: 0;
+    border-radius: 0 6px 6px 0;
+}
+
+.brs-sample-tabbar .brs-icon-btn:hover,
+.brs-sample-tabbar .brs-icon-btn:focus-visible {
+    background: var(--bd-soft);
+}
+
+.brs-sample-tabbar .brs-icon-btn[disabled],
+.brs-sample-tabbar .brs-icon-btn.is-disabled {
+    color: var(--bd-ink-3);
+    cursor: default;
+    background: var(--bd-bg);
+}
+
+/* The demo / source panel under the tab bar uses the same side inset. */
+.brs-sample-panel {
+    margin: 0 32px;
+    box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+    .brs-sample-head {
+        padding: 16px 16px 0;
+    }
+
+    .brs-sample-head .brs-sample-title {
+        font-size: 26px;
+    }
+
+    .brs-sample-head .brs-sample-desc {
+        font-size: 15px;
+    }
+
+    .brs-sample-tabbar {
+        margin: 16px 16px 0;
+    }
+
+    .brs-sample-panel {
+        margin: 0 16px;
+    }
+}
+
+/* Content below the demo/source panel (sample description, banner, footer): same inset as the panel. */
+.brs-sample-rest {
+    margin: 0 32px;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+    .brs-sample-rest {
+        margin: 0 16px;
+    }
+}
+
+/* ---------- CTA banner ----------
+   Same markup in every framework (React's):
+   #footer-banner > .banner-content > h2.banner-title + ul.banner-features > li.banner-feature
+   > span.banner-check + span, then a.banner-cta. React's banner is the reference look. */
+#footer-banner {
+    box-sizing: border-box;
+    display: block;
+    height: auto;
+    min-height: 0;
+    margin: 30px 0;
+    padding: 48px 24px;
+    background: var(--bd-ink);
+    border: 1px solid var(--bd-ink);
+    border-radius: 6px;
+    color: var(--bd-btn-ink);
+    font-family: var(--bd-font);
+    text-align: center;
+}
+
+#footer-banner .banner-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0;
+    font-family: var(--bd-font);
+}
+
+#footer-banner .banner-title {
+    margin: 0;
+    padding: 0;
+    color: var(--bd-btn-ink);
+    font-family: var(--bd-font);
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+}
+
+#footer-banner .banner-features {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px 32px;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0 0 5px;
+    list-style: none;
+}
+
+#footer-banner .banner-feature {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    color: var(--bd-muted);
+    font-family: var(--bd-font);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 24px;
+    white-space: nowrap;
+}
+
+#footer-banner .banner-check {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: static;
+    transform: none;
+    width: 20px;
+    height: 20px;
+    color: var(--bd-accent);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* Some frameworks used to draw the tick with pseudo-element bars; the check is now a text glyph. */
+#footer-banner .banner-check::before,
+#footer-banner .banner-check::after {
+    content: none;
+}
+
+#footer-banner .banner-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    height: 48px;
+    margin: 0;
+    padding: 0 22px;
+    border: 0;
+    border-radius: 4px;
+    background-color: var(--bd-bg);
+    box-shadow: none;
+    color: var(--bd-ink);
+    font-family: var(--bd-mono);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: background-color 0.2s var(--bd-ease);
+}
+
+#footer-banner .banner-cta:hover,
+#footer-banner .banner-cta:focus {
+    background-color: var(--bd-soft);
+    box-shadow: none;
+    color: var(--bd-ink);
+    text-decoration: none;
+    transform: none;
+}
+
+#footer-banner .banner-cta:focus-visible {
+    outline: 2px solid var(--bd-btn-ink);
+    outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+    #footer-banner {
+        margin: 24px 0;
+        padding: 36px 20px;
+    }
+
+    #footer-banner .banner-title {
+        font-size: 24px;
+    }
+
+    #footer-banner .banner-features {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        width: 100%;
+        max-width: 360px;
+    }
+
+    #footer-banner .banner-feature {
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    #footer-banner {
+        padding: 28px 16px;
+    }
+
+    #footer-banner .banner-title {
+        font-size: 22px;
+    }
+
+    #footer-banner .banner-cta {
+        width: 100%;
+        max-width: 280px;
+        padding: 0 20px;
+    }
+}
+
+/* ------------------------------------------------------------------
+   Sidebar sample cards: the same card in every framework (Blazor's look).
+   Each framework wraps the thumbnail and title differently, so the wrappers
+   are flattened and the card itself owns the spacing and the active bar.
+   ------------------------------------------------------------------ */
+:is(.ej-sidebar-content, .ej-sb-sidebar) .ej-sb-toc {
+    gap: 0;
+}
+
+:is(.ej-sidebar-content, .ej-sb-sidebar) .ej-sb-toc .ej-sb-toc-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    margin: 0 0 8px;
+    padding: 12px 8px 10px;
+    box-sizing: border-box;
+    position: relative;
+    overflow: visible;
+    text-align: center;
+}
+
+/* ASP.NET Core and Angular wrap the thumbnail (and title) in extra boxes with their own padding. */
+:is(.ej-sidebar-content, .ej-sb-sidebar) .ej-sb-toc .ej-sb-toc-card :is(.ej-sb-card-thumb-wrap, .ej-sb-card-body, .ej-sb-toc-preview) {
+    display: contents;
+}
+
+/* React wraps the card content in a link: let it fill the card so a click anywhere still navigates. */
+:is(.ej-sidebar-content, .ej-sb-sidebar) .ej-sb-toc .ej-sb-toc-card > .ej-sb-toc-card-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    align-self: stretch;
+    width: auto;
+    margin: -12px -8px -10px;
+    padding: 12px 8px 10px;
+    color: inherit;
+    text-decoration: none;
+}
+
+:is(.ej-sidebar-content, .ej-sb-sidebar) .ej-sb-toc .ej-sb-toc-card :is(.ej-portrait-img, .ej-landscape-img, .ej-sb-card-thumb) {
+    display: block;
+    flex: none;
+    margin: 0;
+    padding: 0;
+}
+
+:is(.ej-sidebar-content, .ej-sb-sidebar) .ej-sb-toc .ej-sb-toc-card .ej-sb-toc-title,
+:is(.ej-sidebar-content, .ej-sb-sidebar) .ej-sb-toc .ej-sb-toc-card.toc-selected .ej-sb-toc-title {
+    width: auto;
+    margin: 10px 0 0;
+    padding: 0;
+    font-family: var(--bd-font);
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--bd-ink);
+    text-align: center;
+}
+
+/* Active card: accent bar on the left edge, inset 8px from the top and bottom. */
+:is(.ej-sidebar-content, .ej-sb-sidebar) .ej-sb-toc .ej-sb-toc-card.toc-selected::before {
+    content: "";
+    position: absolute;
+    left: -1px;
+    top: 8px;
+    bottom: 8px;
+    width: 3px;
+    height: auto;
+    background-color: var(--bd-accent);
+    border-radius: 0 3px 3px 0;
+}
+
+/* Angular draws the bar with its own span; the shared ::before above replaces it. */
+:is(.ej-sidebar-content, .ej-sb-sidebar) .ej-sb-toc .ej-sb-toc-card .ej-sb-toc-indicator {
+    display: none;
+}
+
+/* ------------------------------------------------------------------
+   Report Viewer UI font (toolbar page box, "of N", zoom, dropdowns, dialogs).
+   The viewer theme uses font-family: var(--report-viewer-font, "Inter") !important, and the value
+   differed by framework (unset = Inter; ASP.NET Core's designer CSS sets Segoe UI). Point it at the
+   site font so every framework renders Geist, falling back to Inter.
+   ------------------------------------------------------------------ */
+:root {
+    --report-viewer-font: var(--bd-font);
+}

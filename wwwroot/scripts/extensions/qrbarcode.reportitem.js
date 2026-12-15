@@ -99,6 +99,9 @@ var EJQRBarcode = (function () {
             case 'DisplayBarcodeText':
                 this.updatePropertyVal(name, (newValue === true) ? 'true' : 'false');
                 break;
+            case 'AutoScale':
+                this.updatePropertyVal(name, newValue ? newValue : 'Default');
+                break;
             case 'QrcodeCorrectionLevel':
                 newValue = this.getQrErrCorrLevel(newValue);
                 this.updatePropertyVal('CorrectionLevel', newValue);
@@ -205,6 +208,15 @@ var EJQRBarcode = (function () {
                         'IsVisible': false
                     },
                     {
+                        'ItemId': 'barcodeautoscale',
+                        'Name': 'AutoScale',
+                        'DisplayName': 'autoScaleLabel',
+                        'Value': this.getAutoScaleVal(this.getPropertyVal('AutoScale')),
+                        'ItemType': 'DropDown',
+                        'EnableExpression': false,
+                        'ValueList': this.getAutoScaleList()
+                    },
+                    {
                         'ItemId': 'qrerrcorrlevel',
                         'Name': 'QrcodeCorrectionLevel',
                         'DisplayName': 'correctionLabel',
@@ -303,6 +315,28 @@ var EJQRBarcode = (function () {
             }
         ];
     };
+    EJQRBarcode.prototype.getAutoScaleList = function () {
+        return [
+            {
+                text: 'autoscaledefault', value: 'Default'
+            },
+            {
+                text: 'autoscaleenable', value: 'Enable'
+            },
+            {
+                text: 'autoscaledisable', value: 'Disable'
+            }
+        ];
+    };
+    EJQRBarcode.prototype.getAutoScaleVal = function (autoScale) {
+        var autoScaleVal = autoScale ? autoScale.toLowerCase() : '';
+        switch (autoScaleVal) {
+            case 'default': return 'Default';
+            case 'enable': return 'Enable';
+            case 'disable': return 'Disable';
+        }
+        return 'Default';
+    };
     EJQRBarcode.prototype.getRotationLevel = function () {
         return [
             {
@@ -320,7 +354,10 @@ var EJQRBarcode = (function () {
         ];
     };
     EJQRBarcode.prototype.getBarcodeRotation = function (rotation) {
-        var rotationVal = rotation ? rotation.toLowerCase() : '';
+        if (ej.isNullOrUndefined(rotation)) {
+            return 'None';
+        }
+        var rotationVal = String(rotation).toLowerCase();
         switch (rotationVal) {
             case 'none': return 'None';
             case 'rotate90degrees': return 'Rotate90Degrees';
@@ -408,6 +445,36 @@ var EJQRBarcode = (function () {
         if (!isUpdated) {
             this.setPropertyVal(propertyName, value);
         }
+        if (propertyName === 'AutoScale') {
+            this.updateSizingProperty(value);
+        }
+    };
+    EJQRBarcode.prototype.updateSizingProperty = function (autoScaleValue) {
+        var customProps = this.customJSON && this.customJSON.CustomProperties;
+        if (!customProps) {
+            return;
+        }
+        var isDisable = autoScaleValue && autoScaleValue.toLowerCase() === 'disable';
+        var sizingIndex = -1;
+        for (var index = 0; index < customProps.length; index++) {
+            if (customProps[index].Name === 'Sizing') {
+                sizingIndex = index;
+                break;
+            }
+        }
+        if (isDisable) {
+            if (sizingIndex !== -1) {
+                customProps[sizingIndex].Value = 'Clip';
+            }
+            else {
+                this.setPropertyVal('Sizing', 'Clip');
+            }
+        }
+        else {
+            if (sizingIndex !== -1) {
+                customProps.splice(sizingIndex, 1);
+            }
+        }
     };
     EJQRBarcode.prototype.getReportItemJson = function () {
         if (this.customJSON === null) {
@@ -415,6 +482,7 @@ var EJQRBarcode = (function () {
             this.setPropertyVal('BarcodeValue', '00000');
             this.setPropertyVal('BarcodeType', 'QRBarcode');
             this.setPropertyVal('DisplayBarcodeText', 'true');
+            this.setPropertyVal('AutoScale', 'Default');
             this.setPropertyVal('CorrectionLevel', 'Low');
             this.setPropertyVal('BarcodeRotation', 'None');
         }
@@ -456,6 +524,26 @@ var EJQRBarcode = (function () {
                     return barcodeLocale.textVisibility;
                 }
                 return defaultLocale.textVisibility;
+            case 'autoscalelabel':
+                if (barcodeLocale && barcodeLocale.autoScale.autoScaleLabel) {
+                    return barcodeLocale.autoScale.autoScaleLabel;
+                }
+                return defaultLocale.autoScale.autoScaleLabel;
+            case 'autoscaledefault':
+                if (barcodeLocale && barcodeLocale.autoScale.autoScaleCategaroy.default) {
+                    return barcodeLocale.autoScale.autoScaleCategaroy.default;
+                }
+                return defaultLocale.autoScale.autoScaleCategaroy.default;
+            case 'autoscaleenable':
+                if (barcodeLocale && barcodeLocale.autoScale.autoScaleCategaroy.enable) {
+                    return barcodeLocale.autoScale.autoScaleCategaroy.enable;
+                }
+                return defaultLocale.autoScale.autoScaleCategaroy.enable;
+            case 'autoscaledisable':
+                if (barcodeLocale && barcodeLocale.autoScale.autoScaleCategaroy.disable) {
+                    return barcodeLocale.autoScale.autoScaleCategaroy.disable;
+                }
+                return defaultLocale.autoScale.autoScaleCategaroy.disable;
             case 'categorybasicsettings':
                 if (barcodeLocale && barcodeLocale.categoryBasicSettings) {
                     return barcodeLocale.categoryBasicSettings;
@@ -574,9 +662,9 @@ var EJQRBarcode = (function () {
             this.errMsgDiv.css('display', 'none');
             this.customItemDiv.css({
                 'background-image': 'url(data:image/BMP;base64,' + args.data + ')',
-                'background-size': '100% 100%',
                 'background-repeat': 'no-repeat',
-                'background-position': 'left top'
+                'background-position': 'left top',
+                'background-size': '100% 100%'
             });
         }
         else {
@@ -594,6 +682,14 @@ EJQRBarcode.Locale['en-NZ'] = {
     barcodeType: 'Symbology Type',
     barcodeValue: 'Text',
     textVisibility: 'Text Visibility',
+    autoScale: {
+        autoScaleLabel: 'Auto Scale',
+        autoScaleCategaroy: {
+            default: 'Default',
+            enable: 'Enable',
+            disable: 'Disable'
+        }
+    },
     categoryBasicSettings: 'Basic Settings',
     toolTip: {
         requirements: 'Display any barcode type.',
@@ -631,6 +727,14 @@ EJQRBarcode.Locale['en-US'] = {
     barcodeType: 'Symbology Type',
     barcodeValue: 'Text',
     textVisibility: 'Text Visibility',
+    autoScale: {
+        autoScaleLabel: 'Auto Scale',
+        autoScaleCategaroy: {
+            default: 'Default',
+            enable: 'Enable',
+            disable: 'Disable'
+        }
+    },
     categoryBasicSettings: 'Basic Settings',
     toolTip: {
         requirements: 'Display any barcode type.',
@@ -664,10 +768,63 @@ EJQRBarcode.Locale['en-US'] = {
         rotate270degrees: '270'
     }
 };
+EJQRBarcode.Locale['lt-LT'] = {
+    barcodeType: 'Brūkšninio kodo tipas',
+    barcodeValue: 'Tekstas',
+    textVisibility: 'Teksto matomumas',
+    autoScale: {
+        autoScaleLabel: 'Automatinis mastas',
+        autoScaleCategaroy: {
+            default: 'Numatytasis',
+            enable: 'Įgalinti',
+            disable: 'Išjungti'
+        }
+    },
+    categoryBasicSettings: 'Pagrindiniai nustatymai',
+    toolTip: {
+        requirements: 'Rodo įvairių tipų brūkšninius kodus.',
+        description: 'Rodo brūkšninius kodus.',
+        title: 'QR kodas'
+    },
+    correctionLabel: 'Klaidų taisymo lygis',
+    qrcodeCorrectionLevel: {
+        low: 'Žemas',
+        medium: 'Vidutinis',
+        quartile: 'Kvartilis',
+        high: 'Aukštas'
+    },
+    pdf417CorrectionLevel: {
+        auto: 'Automatinis',
+        level0: '0 lygis',
+        level1: '1 lygis',
+        level2: '2 lygis',
+        level3: '3 lygis',
+        level4: '4 lygis',
+        level5: '5 lygis',
+        level6: '6 lygis',
+        level7: '7 lygis',
+        level8: '8 lygis',
+    },
+    barcodeRotationLabel: 'Pasukimas',
+    barcodeRotation: {
+        rotationNone: 'Nėra',
+        rotate90degrees: '90°',
+        rotate180degrees: '180°',
+        rotate270degrees: '270°'
+    }
+};
 EJQRBarcode.Locale['fi-FI'] = {
     barcodeType: 'Symbologiatyyppi',
     barcodeValue: 'Teksti',
     textVisibility: 'Tekstin näkyvyys',
+    autoScale: {
+        autoScaleLabel: 'Automaattinen skaalaus',
+        autoScaleCategaroy: {
+            default: 'Oletus',
+            enable: 'Ota käyttöön',
+            disable: 'Poista käytöstä'
+        }
+    },
     categoryBasicSettings: 'Perusasetukset',
     toolTip: {
         requirements: 'Näytä mikä tahansa viivakoodityyppi.',
@@ -705,6 +862,14 @@ EJQRBarcode.Locale['da-DK'] = {
     barcodeType: 'Symbologitype',
     barcodeValue: 'Tekst',
     textVisibility: 'Tekstsynlighed',
+    autoScale: {
+        autoScaleLabel: 'Automatisk skalering',
+        autoScaleCategaroy: {
+            default: 'Standard',
+            enable: 'Aktiver',
+            disable: 'Deaktiver'
+        }
+    },
     categoryBasicSettings: 'Grundindstillinger',
     toolTip: {
         requirements: 'Vis alle stregkodetyper.',
@@ -742,6 +907,14 @@ EJQRBarcode.Locale['nl-NL'] = {
     barcodeType: 'Symbologietype',
     barcodeValue: 'Tekst',
     textVisibility: 'Tekstzichtbaarheid',
+    autoScale: {
+        autoScaleLabel: 'Automatische schaling',
+        autoScaleCategaroy: {
+            default: 'Standaard',
+            enable: 'Inschakelen',
+            disable: 'Uitschakelen'
+        }
+    },
     categoryBasicSettings: 'Basisinstellingen',
     toolTip: {
         requirements: 'Kan elk barcodetype weergeven.',
@@ -779,6 +952,14 @@ EJQRBarcode.Locale['el-GR'] = {
     barcodeType: 'Τύπος συμβολογίας',
     barcodeValue: 'Κείμενο',
     textVisibility: 'Ορατότητα κειμένου',
+    autoScale: {
+        autoScaleLabel: 'Αυτόματη κλιμάκωση',
+        autoScaleCategaroy: {
+            default: 'Προεπιλογή',
+            enable: 'Ενεργοποίηση',
+            disable: 'Απενεργοποίηση'
+        }
+    },
     categoryBasicSettings: 'Βασικές ρυθμίσεις',
     toolTip: {
         requirements: 'Προβολή οποιουδήποτε τύπου γραμμωτού κώδικα.',
@@ -816,6 +997,14 @@ EJQRBarcode.Locale['en-GB'] = {
     barcodeType: 'Symbology Type',
     barcodeValue: 'Text',
     textVisibility: 'Text Visibility',
+    autoScale: {
+        autoScaleLabel: 'Auto Scale',
+        autoScaleCategaroy: {
+            default: 'Default',
+            enable: 'Enable',
+            disable: 'Disable'
+        }
+    },
     categoryBasicSettings: 'Basic Settings',
     toolTip: {
         requirements: 'Display any barcode type.',
@@ -853,6 +1042,14 @@ EJQRBarcode.Locale['fr-FR'] = {
     barcodeType: 'Type de symbologie',
     barcodeValue: 'Texte',
     textVisibility: 'Visibilite du texte',
+    autoScale: {
+        autoScaleLabel: 'Mise à l\'échelle automatique',
+        autoScaleCategaroy: {
+            default: 'Défaut',
+            enable: 'Activer',
+            disable: 'Désactiver'
+        }
+    },
     categoryBasicSettings: 'Paramètres de base',
     toolTip: {
         requirements: 'Afficher n\'importe quel type de code à barres.',
@@ -890,6 +1087,14 @@ EJQRBarcode.Locale['he-IL'] = {
     barcodeType: 'סוג סימנים',
     barcodeValue: 'טקסט',
     textVisibility: 'הצגת טקסט',
+    autoScale: {
+        autoScaleLabel: 'קנה מידה אוטומטי',
+        autoScaleCategaroy: {
+            default: 'ברירת מחדל',
+            enable: 'הפעל',
+            disable: 'השבת'
+        }
+    },
     categoryBasicSettings: 'הגדרות בסיסיות',
     toolTip: {
         requirements: 'הצג כל סוג של ברקוד.',
@@ -923,10 +1128,108 @@ EJQRBarcode.Locale['he-IL'] = {
         rotate270degrees: '270'
     }
 };
+EJQRBarcode.Locale['id-ID'] = {
+    barcodeType: 'Jenis Simbologi',
+    barcodeValue: 'Teks',
+    textVisibility: 'Visibilitas Teks',
+    autoScale: {
+        autoScaleLabel: 'Skala Otomatis',
+        autoScaleCategaroy: {
+            default: 'Default',
+            enable: 'Aktifkan',
+            disable: 'Nonaktifkan'
+        }
+    },
+    categoryBasicSettings: 'Pengaturan Dasar',
+    toolTip: {
+        requirements: 'Tampilkan jenis barcode apa pun.',
+        description: 'Menampilkan barcode.',
+        title: 'QRBarcode'
+    },
+    correctionLabel: 'Tingkat Koreksi',
+    qrcodeCorrectionLevel: {
+        low: 'Rendah',
+        medium: 'Sedang',
+        quartile: 'Kuartil',
+        high: 'Tinggi'
+    },
+    pdf417CorrectionLevel: {
+        auto: 'Otomatis',
+        level0: 'Level0',
+        level1: 'Level1',
+        level2: 'Level2',
+        level3: 'Level3',
+        level4: 'Level4',
+        level5: 'Level5',
+        level6: 'Level6',
+        level7: 'Level7',
+        level8: 'Level8',
+    },
+    barcodeRotationLabel: 'Rotasi',
+    barcodeRotation: {
+        rotationNone: 'Tidak Ada',
+        rotate90degrees: '90',
+        rotate180degrees: '180',
+        rotate270degrees: '270'
+    }
+};
+EJQRBarcode.Locale['hu-HU'] = {
+    barcodeType: 'Vonalkód típusa',
+    barcodeValue: 'Szöveg',
+    textVisibility: 'Szöveg megjelenítése',
+    autoScale: {
+        autoScaleLabel: 'Automatikus méretezés',
+        autoScaleCategaroy: {
+            default: 'Alapértelmezett',
+            enable: 'Engedélyezés',
+            disable: 'Letiltás'
+        }
+    },
+    categoryBasicSettings: 'Alapbeállítások',
+    toolTip: {
+        requirements: 'Bármilyen vonalkódtípus megjelenítése.',
+        description: 'Vonalkódok megjelenítése.',
+        title: 'QR-kód'
+    },
+    correctionLabel: 'Hibajavítási szint',
+    qrcodeCorrectionLevel: {
+        low: 'Alacsony',
+        medium: 'Közepes',
+        quartile: 'Negyedes',
+        high: 'Magas'
+    },
+    pdf417CorrectionLevel: {
+        auto: 'Automatikus',
+        level0: '0. szint',
+        level1: '1. szint',
+        level2: '2. szint',
+        level3: '3. szint',
+        level4: '4. szint',
+        level5: '5. szint',
+        level6: '6. szint',
+        level7: '7. szint',
+        level8: '8. szint'
+    },
+    barcodeRotationLabel: 'Elforgatás',
+    barcodeRotation: {
+        rotationNone: 'Nincs',
+        rotate90degrees: '90',
+        rotate180degrees: '180',
+        rotate270degrees: '270'
+    }
+};
 EJQRBarcode.Locale['ja-JP'] = {
     barcodeType: 'シンボロジータイプ',
     barcodeValue: 'テキスト',
     textVisibility: 'テキストの表示',
+    autoScale: {
+        autoScaleLabel: '自動スケール',
+        autoScaleCategaroy: {
+            default: 'デフォルト',
+            enable: '有効',
+            disable: '無効'
+        }
+    },
     categoryBasicSettings: '基本設定',
     toolTip: {
         requirements: 'すべてのバーコードタイプを表示します。',
@@ -960,10 +1263,63 @@ EJQRBarcode.Locale['ja-JP'] = {
         rotate270degrees: '270'
     }
 };
+EJQRBarcode.Locale['lv-LV'] = {
+    barcodeType: 'Simboloģijas tips',
+    barcodeValue: 'Teksts',
+    textVisibility: 'Teksta redzamība',
+    autoScale: {
+        autoScaleLabel: 'Automātiskā mēroga maiņa',
+        autoScaleCategaroy: {
+            default: 'Noklusējuma',
+            enable: 'Iespējot',
+            disable: 'Atspējot'
+        }
+    },
+    categoryBasicSettings: 'Pamata iestatījumi',
+    toolTip: {
+        requirements: 'Attēlo jebkura veida svītrkodu.',
+        description: 'Parāda svītrkodus.',
+        title: 'QR svītrkods'
+    },
+    correctionLabel: 'Kļūdu korekcijas līmenis',
+    qrcodeCorrectionLevel: {
+        low: 'Zems',
+        medium: 'Vidējs',
+        quartile: 'Kvartile',
+        high: 'Augsts'
+    },
+    pdf417CorrectionLevel: {
+        auto: 'Automātiski',
+        level0: '0. līmenis',
+        level1: '1. līmenis',
+        level2: '2. līmenis',
+        level3: '3. līmenis',
+        level4: '4. līmenis',
+        level5: '5. līmenis',
+        level6: '6. līmenis',
+        level7: '7. līmenis',
+        level8: '8. līmenis',
+    },
+    barcodeRotationLabel: 'Pagriešana',
+    barcodeRotation: {
+        rotationNone: 'Nav',
+        rotate90degrees: '90',
+        rotate180degrees: '180',
+        rotate270degrees: '270'
+    }
+};
 EJQRBarcode.Locale['pt-PT'] = {
     barcodeType: 'Tipo de simbologia',
     barcodeValue: 'Texto',
     textVisibility: 'Visibilidade do texto',
+    autoScale: {
+        autoScaleLabel: 'Escala automática',
+        autoScaleCategaroy: {
+            default: 'Padrão',
+            enable: 'Ativar',
+            disable: 'Desativar'
+        }
+    },
     categoryBasicSettings: 'Configurações básicas',
     toolTip: {
         requirements: 'Exibe qualquer tipo de código de barras.',
@@ -1001,6 +1357,14 @@ EJQRBarcode.Locale['ru-RU'] = {
     barcodeType: 'Тип символики',
     barcodeValue: 'Текст',
     textVisibility: 'Отображение текста',
+    autoScale: {
+        autoScaleLabel: 'Автоматическое масштабирование',
+        autoScaleCategaroy: {
+            default: 'По умолчанию',
+            enable: 'Включить',
+            disable: 'Отключить'
+        }
+    },
     categoryBasicSettings: 'Основные настройки',
     toolTip: {
         requirements: 'Отображает любой тип штрихкода.',
@@ -1038,6 +1402,14 @@ EJQRBarcode.Locale['th-TH'] = {
     barcodeType: 'ประเภทสัญลักษณ์',
     barcodeValue: 'ข้อความ',
     textVisibility: 'การแสดงข้อความ',
+    autoScale: {
+        autoScaleLabel: 'สเกลอัตโนมัติ',
+        autoScaleCategaroy: {
+            default: 'ค่าเริ่มต้น',
+            enable: 'เปิด',
+            disable: 'ปิด'
+        }
+    },
     categoryBasicSettings: 'การตั้งค่าพื้นฐาน',
     toolTip: {
         requirements: 'แสดงบาร์โค้ดได้ทุกประเภท',
@@ -1075,6 +1447,14 @@ EJQRBarcode.Locale['zh-Hans'] = {
     barcodeType: '符号类型',
     barcodeValue: '文本',
     textVisibility: '文本可见性',
+    autoScale: {
+        autoScaleLabel: '自动缩放',
+        autoScaleCategaroy: {
+            default: '默认',
+            enable: '启用',
+            disable: '禁用'
+        }
+    },
     categoryBasicSettings: '基本设置',
     toolTip: {
         requirements: '显示任何条码类型。',
@@ -1112,6 +1492,14 @@ EJQRBarcode.Locale['zh-Hant'] = {
     barcodeType: '符號類型',
     barcodeValue: '文字',
     textVisibility: '文字可見性',
+    autoScale: {
+        autoScaleLabel: '自動縮放',
+        autoScaleCategaroy: {
+            default: '預設',
+            enable: '啟用',
+            disable: '停用'
+        }
+    },
     categoryBasicSettings: '基本設定',
     toolTip: {
         requirements: '顯示任何條碼類型。',
@@ -1149,6 +1537,14 @@ EJQRBarcode.Locale['cs-CZ'] = {
     barcodeType: 'Typ symbologie',
     barcodeValue: 'Text',
     textVisibility: 'Viditelnost textu',
+    autoScale: {
+        autoScaleLabel: 'Automatické měřítko',
+        autoScaleCategaroy: {
+            default: 'Výchozí',
+            enable: 'Povolit',
+            disable: 'Zakázat'
+        }
+    },
     categoryBasicSettings: 'Základní nastavení',
     toolTip: {
         requirements: 'Zobrazit libovolný typ čárového kódu.',
@@ -1186,6 +1582,14 @@ EJQRBarcode.Locale['et-EE'] = {
     barcodeType: 'Sümboolika tüüp',
     barcodeValue: 'Tekst',
     textVisibility: 'Teksti nähtavus',
+    autoScale: {
+        autoScaleLabel: 'Automaatne skaaleerimine',
+        autoScaleCategaroy: {
+            default: 'Vaikimisi',
+            enable: 'Luba',
+            disable: 'Keela'
+        }
+    },
     categoryBasicSettings: 'Põhiseaded',
     toolTip: {
         requirements: 'Kuvab mis tahes vöötkoodi tüübi.',
@@ -1214,6 +1618,96 @@ EJQRBarcode.Locale['et-EE'] = {
     barcodeRotationLabel: 'Pööramine',
     barcodeRotation: {
         rotationNone: 'Puudub',
+        rotate90degrees: '90',
+        rotate180degrees: '180',
+        rotate270degrees: '270'
+    }
+};
+EJQRBarcode.Locale['ko-KR'] = {
+    barcodeType: '심볼로지 유형',
+    barcodeValue: '텍스트',
+    textVisibility: '텍스트 표시',
+    autoScale: {
+        autoScaleLabel: '자동 크기 조정',
+        autoScaleCategaroy: {
+            default: '기본값',
+            enable: '활성화',
+            disable: '비활성화'
+        }
+    },
+    categoryBasicSettings: '기본 설정',
+    toolTip: {
+        requirements: '모든 바코드 유형을 표시합니다.',
+        description: '바코드를 표시합니다.',
+        title: 'QR 바코드'
+    },
+    correctionLabel: '오류 정정 수준',
+    qrcodeCorrectionLevel: {
+        low: '낮음',
+        medium: '보통',
+        quartile: '쿼타일',
+        high: '높음'
+    },
+    pdf417CorrectionLevel: {
+        auto: '자동',
+        level0: '레벨 0',
+        level1: '레벨 1',
+        level2: '레벨 2',
+        level3: '레벨 3',
+        level4: '레벨 4',
+        level5: '레벨 5',
+        level6: '레벨 6',
+        level7: '레벨 7',
+        level8: '레벨 8',
+    },
+    barcodeRotationLabel: '회전',
+    barcodeRotation: {
+        rotationNone: '없음',
+        rotate90degrees: '90',
+        rotate180degrees: '180',
+        rotate270degrees: '270'
+    }
+};
+EJQRBarcode.Locale['nb-NO'] = {
+    barcodeType: 'Symbolologitype',
+    barcodeValue: 'Tekst',
+    textVisibility: 'Tekstsynlighet',
+    autoScale: {
+        autoScaleLabel: 'Automatisk skalering',
+        autoScaleCategaroy: {
+            default: 'Standard',
+            enable: 'Aktiver',
+            disable: 'Deaktiver'
+        }
+    },
+    categoryBasicSettings: 'Grunnleggende innstillinger',
+    toolTip: {
+        requirements: 'Vis enhver strekkodetype.',
+        description: 'Viser strekkodene.',
+        title: 'QR-strekkode'
+    },
+    correctionLabel: 'Korrigeringsnivå',
+    qrcodeCorrectionLevel: {
+        low: 'Lav',
+        medium: 'Middels',
+        quartile: 'Kvartil',
+        high: 'Høy'
+    },
+    pdf417CorrectionLevel: {
+        auto: 'Auto',
+        level0: 'Nivå0',
+        level1: 'Nivå1',
+        level2: 'Nivå2',
+        level3: 'Nivå3',
+        level4: 'Nivå4',
+        level5: 'Nivå5',
+        level6: 'Nivå6',
+        level7: 'Nivå7',
+        level8: 'Nivå8',
+    },
+    barcodeRotationLabel: 'Rotasjon',
+    barcodeRotation: {
+        rotationNone: 'Ingen',
         rotate90degrees: '90',
         rotate180degrees: '180',
         rotate270degrees: '270'

@@ -13,6 +13,7 @@
     <meta property="og:title" content="@ViewBag.Title" />
     <meta name="twitter:card" content="summary_large_image" />
     <title>@ViewBag.Title</title>
+    <link rel="canonical" href="@($"{Context.Request.Scheme}://{Context.Request.Host}{Context.Request.Path.Value?.TrimEnd('/')}/")" />
     <script>
         function validateBrowser() {
             var uaValidate = navigator.userAgent.match(/(MSIE |Trident.*rv[ :])([0-9]+)/);
@@ -28,13 +29,15 @@
             }
         }
     </script>
+   
     <link rel="shortcut icon" type="image/x-icon" href="~/favicon.ico" />
 
-    <link href="~/bundles/preview/app.min.css" rel="stylesheet" />
+    <link href="~/bundles/preview/app.min.css" rel="stylesheet" asp-append-version="true" />
     
 </head>
 <body>
     <div hidden id="reports-analytics" data-queue="Bold Reports - Demos - ASP.NET Core"></div>
+   
     @RenderBody()
     <div class="splash">
         <div class="message">ASP.NET Core Reports</div>
@@ -80,68 +83,55 @@
         }
     </style>
     <div class="ej-body e-hidden">
-        <div class="ej-preview-header">
-            <div class="ej-preview-left-side">
-                <a class="ej-preview-brand" id="home_page" href="https://www.boldreports.com/" aria-label="Bold Reports home">
-                    <img class="ej-preview-brand-icon" src="https://cdn.boldreports.com/website/images/logo/bold-reports-logo.svg" alt="Bold Reports logo" />
-                </a>
-                <span class="ej-preview-divider" aria-hidden="true"></span>
-                <span class="ej-preview-frameworks-label">Frameworks</span>
-                <h1 hidden >Bold Reports® for ASP.NET Core</h1>
-            </div>
-            <nav class="ej-preview-center" aria-label="Framework navigation">
-                <ul class="ej-preview-nav">
-                    @{
-                        var previewHeaderData = ds.getSampleData();
-                        var isLocal = !Context.Request.Host.Host.Contains("boldreports.com", StringComparison.OrdinalIgnoreCase);
-                        var baseUrl = isLocal ? "/" : "/home/";
-                        var previewFrameworkLinks = new System.Collections.Generic.Dictionary<string, string>(System.StringComparer.OrdinalIgnoreCase)
-                        {
-                            { "ASP.NET Core", "" },
-                            { "Angular", "angular.html" },
-                            { "JavaScript", "javascript.html" },
-                            { "React", "react.html" },
-                            { "Blazor", "blazor.html" }
-                        };
-                        var previewOrderedFrameworks = new System.Collections.Generic.List<string> { "ASP.NET Core" };
-                        if (previewHeaderData.otherPlatforms != null)
-                        {
-                            foreach (var pp in previewHeaderData.otherPlatforms)
+        @{
+            var previewHeaderData = ds.getSampleData();
+            var isLocal = !Context.Request.Host.Host.Contains("boldreports.com", StringComparison.OrdinalIgnoreCase);
+            var baseUrl = isLocal ? "/" : "/home/";
+            var previewFrameworkLinks = new System.Collections.Generic.Dictionary<string, string>(System.StringComparer.OrdinalIgnoreCase)
+            {
+                { "ASP.NET Core", "" },
+                { "Angular", "angular.html" },
+                { "JavaScript", "javascript.html" },
+                { "React", "react.html" },
+                { "Blazor", "blazor.html" }
+            };
+            // Same order in every sample browser: ASP.NET Core, Blazor, Angular, React, JavaScript.
+            var previewOrderedFrameworks = new System.Collections.Generic.List<string> { "ASP.NET Core", "Blazor", "Angular", "React", "JavaScript" };
+            var previewCurrentPlatform = (string)previewHeaderData.platform;
+        }
+        <header class="brs-header">
+            <div class="brs-header-inner">
+                <div class="brs-header-left">
+                    <a class="brs-logo" id="home_page" href="https://www.boldreports.com/" target="_blank" rel="noopener" aria-label="Bold Reports home">
+                        <img src="~/assets/brand/bold-reports-logo-color.svg" alt="Bold Reports by Syncfusion">
+                    </a>
+                    <h1 hidden>Bold Reports® for ASP.NET Core</h1>
+                    <nav class="brs-nav" aria-label="Framework selector">
+                        <span class="brs-nav-label">Frameworks</span>
+                        <div class="brs-nav-list">
+                            @foreach (var pfw in previewOrderedFrameworks)
                             {
-                                var ppName = (string)pp.Name;
-                                if (!previewOrderedFrameworks.Contains(ppName))
+                                var previewHref = baseUrl + previewFrameworkLinks[pfw];
+                                if (string.Equals(pfw, previewCurrentPlatform, System.StringComparison.OrdinalIgnoreCase))
                                 {
-                                    previewOrderedFrameworks.Add(ppName);
+                                    <a class="brs-nav-link is-active" aria-current="page">@pfw</a>
+                                }
+                                else
+                                {
+                                    <a class="brs-nav-link" href="@previewHref" data-platform="@(previewFrameworkLinks[pfw].Replace(".html", ""))">@pfw</a>
                                 }
                             }
-                        }
-                        var previewCurrentPlatform = (string)previewHeaderData.platform;
-                        foreach (var pfw in previewOrderedFrameworks)
-                        {
-                            var previewIsActive = string.Equals(pfw, previewCurrentPlatform, System.StringComparison.OrdinalIgnoreCase);
-                            var previewNavClass = "ej-preview-nav-item" + (previewIsActive ? " active" : string.Empty);
-                            var linkPath = previewFrameworkLinks.ContainsKey(pfw) ? previewFrameworkLinks[pfw] : "";
-                            var previewHref = baseUrl + linkPath;
-                            if (previewIsActive)
-                            {
-                                <li class="@previewNavClass" aria-current="page"><span>@pfw</span></li>
-                            }
-                            else
-                            {
-                                <li class="@previewNavClass">
-                                    <a href="@previewHref">@pfw</a>
-                                </li>
-                            }
-                        }
-                    }
-                </ul>
-            </nav>
-            <div class="ej-preview-right-side">
-                <a class="ej-preview-button ej-preview-product-detail" href=@(ViewBag.isDesigner ? "https://www.boldreports.com/embedded-reporting/aspnet-core-report-designer" : "https://www.boldreports.com/embedded-reporting/aspnet-core-report-viewer") target="_blank" rel="noopener">Product Details</a>
-                <a class="ej-preview-button ej-preview-try-it-free" href="@Configuration["externalURLs:tryItFree"]" target="_blank" rel="noopener">Try it Free</a>
+                        </div>
+                    </nav>
+                </div>
+                <div class="brs-actions">
+                    <a class="brs-btn brs-btn-outline" href="https://www.boldreports.com/pricing/" target="_blank" rel="noopener">Pricing</a>
+                    <a class="brs-btn brs-btn-primary" href="@Configuration["externalURLs:tryItFree"]" target="_blank" rel="noopener">Try it Free</a>
+                </div>
             </div>
-        </div>
+        </header>
         <div class="ej-preview-content">
+            <h2 hidden>Report @(ViewBag.isDesigner ? "Designer" : "Viewer")</h2>
             @RenderSection("control", true)
         </div>
         @RenderSection("description", false)

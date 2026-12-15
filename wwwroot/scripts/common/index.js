@@ -10,13 +10,20 @@
     })[0];
     document.querySelector(".splash").classList.add('e-hidden');
     document.querySelector('.ej-body.e-hidden').classList.remove('e-hidden');
+    $('#parentTab .brs-tab').on('shown.bs.tab', syncSampleTabs);
     tocSelection();
     updateSampleDetails();
     loadTabContent();
     setReportsHeight();
     updateTab();
-    $('a[data-bs-toggle="tab"][href="#demo"]').on('shown.bs.tab', resizeReportViewer);
+    $('#parentTab .brs-tab[data-bs-target="#demo"]').on('shown.bs.tab', resizeReportViewer);
 })();
+
+function syncSampleTabs(e) {
+    document.querySelectorAll('#parentTab .brs-tab').forEach(function (tab) {
+        tab.classList.toggle('is-active', tab === e.target);
+    });
+}
 
 window.addEventListener('resize', function () {
     setReportsHeight();
@@ -35,7 +42,7 @@ function tocSelection() {
 }
 
 function loadTabContent() {
-    ['#parentTab li:first-child a', '#childtTab li:first-child a'].forEach(selector => {
+    ['#parentTab .brs-tab:first-child', '#childtTab li:first-child a'].forEach(selector => {
         const tabElement = document.querySelector(selector);
         if (tabElement) {
             const tabInstance = new bootstrap.Tab(tabElement);
@@ -60,14 +67,15 @@ function setInnerText(selector, text) {
 }
 
 function updateSampleDetails() {
-    setInnerText('.ej-main-body-content .ej-title', reportSampleData.sampleName);
-    setInnerText('.ej-main-body-content .ej-meta-description', reportSampleData.metaData.description);
+    setInnerText('.brs-sample-head .brs-sample-title', reportSampleData.sampleName);
+    setInnerText('.brs-sample-head .brs-sample-desc', reportSampleData.metaData.description);
 
     //Banner
-    setInnerText('.ej-main-body-content .header', bannerData.text);
+    setInnerText('.ej-main-body-content .banner-title', bannerData.text);
     setInnerText('.ej-main-body-content .cnt-text-1', bannerData.features[0]);
     setInnerText('.ej-main-body-content .cnt-text-2', bannerData.features[1]);
     setInnerText('.ej-main-body-content .cnt-text-3', bannerData.features[2]);
+    setInnerText('.ej-main-body-content .banner-cta', bannerData.cta);
 }
 
 function setReportsHeight() {
@@ -118,20 +126,14 @@ function updateOverlay() {
 }
 
 function updateTab() {
-    let sourceTab = document.querySelector('.ej-nav-item.source-tab');
-    // let descTab = document.querySelector('.ej-nav-item.desc-tab');
+    let sourceTab = document.querySelector('#parentTab .brs-tab[data-bs-target="#source"]');
     if (window.matchMedia('(max-width:850px)').matches) {
-        var firstTabEl = document.querySelector('#parentTab li:first-child a');
+        var firstTabEl = document.querySelector('#parentTab .brs-tab:first-child');
         var tab = new bootstrap.Tab(firstTabEl);
         tab.show();
-        // $('#parentTab li:first-child a').tab('show');
-        sourceTab.classList.add('e-hidden');
-        // descTab.classList.add('e-hidden');
+        sourceTab.hidden = true;
     } else {
-        if (sourceTab.classList.contains('e-hidden')) {
-            sourceTab.classList.remove('e-hidden');
-            // descTab.classList.remove('e-hidden');
-        }
+        sourceTab.hidden = false;
     }
 }
 

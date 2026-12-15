@@ -14,6 +14,7 @@ using Microsoft.AspNetCore.ResponseCompression;
 using System.Text;
 using Bold.Licensing;
 using BoldReports.Web;
+using BoldReports.Web.ReportDesigner;
 using Newtonsoft.Json;
 using System.Reflection;
 using Samples.Core.Logger;
@@ -99,6 +100,7 @@ namespace ReportsCoreSamples
             {
                 options.Level = CompressionLevel.Fastest; // Adjust compression level as needed
             });
+            services.AddBoldReportsAI(Configuration);
         }
 
         private BoldReports.Web.MapSetting GetMapSettings(IWebHostEnvironment _hostingEnvironment)

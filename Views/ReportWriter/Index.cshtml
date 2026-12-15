@@ -76,12 +76,12 @@
             reportNameInputele.value = args.name;
         }
 
-        $(function () {
-                var dropdown = new ejs.dropdowns.DropDownList({
-                    placeholder: "File Types",
-                    index: 0,
-                });
-                dropdown.appendTo('#dropdown');
+        $(function() {
+            var dropdown = new ejs.dropdowns.DropDownList({
+                placeholder: "File Types",
+                index: 0,
+            });
+            dropdown.appendTo('#dropdown');
         });
         var token = "@Context.Request.Cookies["CSRF-TOKEN"]";
         document.getElementById('csrf-token').value = token;
