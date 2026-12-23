@@ -14,11 +14,6 @@ function onTabNext() {
     location.href = location.origin + getBasePath() + reportPath + location.search;
 }
 
-function onTabBtnClick() {
-    let reportPath = reportRouterPath ? (reportBasePath + '/' + reportRouterPath) : reportBasePath;
-    window.open(location.origin + getBasePath() + reportPath + '/preview' + location.search, '_blank', 'noreferrer');
-}
-
 function getCurRouterData() {
     const curData = {
         curIndex: undefined,

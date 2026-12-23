@@ -1,5 +1,4 @@
 ﻿(function onInit() {
-    document.getElementById('home_page').setAttribute('href', "/" + 'aspnet-core/');
     let isReportDesigner = location.pathname.indexOf('/report-designer') !== -1;
     let urlPaths = location.pathname.replace(getBasePath(), '').split('/');
     reportBasePath = urlPaths[0];

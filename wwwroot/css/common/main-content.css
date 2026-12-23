@@ -6,27 +6,12 @@
     display: flex;
     flex-direction: column;
     justify-content: space-evenly;
-    padding: 0px 20px;
 }
 
-    .ej-main-body-content .ej-title {
-        padding: 20px 0 20px 10px;
-        font-weight: 700;
-        font-size: 24px;
-        font-weight: 700;
-        color: var(--neutral-900);
-        margin: 0px;
-        letter-spacing: -0.01em;
-        font-family: sans-serif;
-    }
-
-    .ej-main-body-content .ej-meta-description {
-        padding: 0px 0 15px 10px;
-        margin: 0;
-        font-size: 14px;
-        line-height: 1.55;
-        color: var(--neutral-600);
-    }
+/* The footer bleeds by --ej-footer-bleed-left/right (20px), so its container keeps that padding. */
+.ej-main-body-footer {
+    padding: 0px 20px;
+}
 
     .ej-main-body-content .ej-nav-header {
         height: 48px;
@@ -44,10 +29,6 @@
             align-items: center;
             margin: 0;
         }
-
-            .ej-main-body-content .ej-nav-header .ej-nav-item.e-hidden {
-                display: none;
-            }
 
             .ej-main-body-content .ej-nav-header .ej-nav-item a {
                 font-family: 'Inter', sans-serif;
@@ -79,7 +60,7 @@
 
 .tab-pane#ej-description {
     font-size: 14px;
-    margin: 25px 3px 20px 20px;
+    margin: 25px 0 20px 0;
 }
  
 .tab-pane form{
@@ -95,147 +76,6 @@
         left: 0;
         opacity: 1;
     }
-}
-
-.ej-main-body-content #parentTab .ej-demo-icon {
-    margin-bottom: -2px;
-}
-
-    .ej-main-body-content #parentTab .ej-demo-icon:before {
-        content: '\e92e';
-        margin-right: 5px;
-        font-size: 20px;
-    }
-
-.ej-main-body-content #parentTab .ej-source-icon {
-    margin-bottom: -2px;
-}
-
-    .ej-main-body-content #parentTab .ej-source-icon:before {
-        content: '\e92d';
-        margin-right: 5px;
-        font-size: 20px;
-    }
-.ej-main-body-content #parentTab .ej-description-icon {
-    margin-bottom: -2px;
-}
-
-    .ej-main-body-content #parentTab .ej-description-icon:before {
-        content: '\e902';
-        margin-right: 5px;
-        font-size: 20px;
-    }
-
-.ej-main-body-content #parentTab .ej-nav {
-    margin-left: auto;
-    display: flex;
-    align-items: center;
-    height: 100%;
-    padding: 0 12px;
-}
-
-    .ej-main-body-content #parentTab .ej-nav .ej-nav-controls {
-        display: inline-flex;
-        align-items: center;
-        height: 40px;
-        padding: 0 6px;
-        gap: 2px;
-        background-color: var(--neutral-0);
-        border: 1px solid var(--neutral-200);
-        border-radius: 999px;
-        box-shadow: 0 1px 2px rgba(13, 19, 31, 0.04);
-    }
-
-.ej-main-body-content #parentTab .ej-nav .ej-nav-sub-item {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 28px;
-    padding: 0;
-    margin: 0;
-    font-size: 16px;
-    line-height: 1;
-    color: var(--neutral-700);
-    background-color: transparent;
-    border: 1px solid transparent;
-    border-radius: 999px;
-    cursor: pointer;
-    font-family: 'Inter', sans-serif;
-    transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
-}
-
-    .ej-main-body-content #parentTab .ej-nav .ej-nav-sub-item:hover,
-    .ej-main-body-content #parentTab .ej-nav .ej-nav-sub-item:focus-visible {
-        color: var(--blue-600);
-        background-color: var(--blue-50);
-        border-color: var(--blue-100);
-        outline: none;
-    }
-
-    .ej-main-body-content #parentTab .ej-nav .ej-nav-sub-item:focus-visible {
-        box-shadow: 0 0 0 2px var(--blue-200);
-    }
-
-    .ej-main-body-content #parentTab .ej-nav .ej-nav-sub-item::before {
-        font-family: 'ejicons';
-        font-style: normal;
-        font-weight: normal;
-        font-variant: normal;
-        text-transform: none;
-        -webkit-font-smoothing: antialiased;
-        -moz-osx-font-smoothing: grayscale;
-        line-height: 1;
-    }
-
-    .ej-main-body-content #parentTab .ej-nav .ej-nav-sub-item.ej-nav-prev::before {
-        content: '\e91f';
-        font-size: 16px;
-    }
-
-    .ej-main-body-content #parentTab .ej-nav .ej-nav-sub-item.ej-nav-next::before {
-        content: '\e91b';
-        font-size: 16px;
-    }
-
-    .ej-main-body-content #parentTab .ej-nav .ej-nav-sub-item.ej-nav-new::before {
-        content: '\e91d';
-        font-size: 15px;
-    }
-
-.ej-main-body-content #parentTab .ej-nav .ej-nav-divider {
-    display: inline-block;
-    width: 1px;
-    height: 18px;
-    margin: 0 4px;
-    background-color: var(--neutral-200);
-    flex: 0 0 auto;
-}
-
-@media only screen and (max-width: 700px) {
-    .ej-main-body-content #parentTab .ej-nav {
-        padding: 0 8px;
-    }
-
-    .ej-main-body-content #parentTab .ej-nav .ej-nav-controls {
-        height: 30px;
-        padding: 0 4px;
-    }
-
-    .ej-main-body-content #parentTab .ej-nav .ej-nav-sub-item {
-        width: 30px;
-        height: 24px;
-        font-size: 14px;
-    }
-
-        .ej-main-body-content #parentTab .ej-nav .ej-nav-sub-item.ej-nav-prev::before,
-        .ej-main-body-content #parentTab .ej-nav .ej-nav-sub-item.ej-nav-next::before {
-            font-size: 14px;
-        }
-
-        .ej-main-body-content #parentTab .ej-nav .ej-nav-sub-item.ej-nav-new::before {
-            font-size: 13px;
-        }
 }
 
 .ej-main-body-content #childTabContainer #childTabContent {
@@ -259,10 +99,6 @@
     background: transparent;
     margin: 0;
     padding: 0;
-}
-
-.ej-main-body-content #parentTab .ej-sb-icons{
-    color: inherit;
 }
 
 /* Banner */
@@ -452,6 +288,9 @@
   
   /* Footer */
   .ej-lp-footer {
+    /* Lets the footer span the full width; matches this layout's content padding (see website-theme.css). */
+    --ej-footer-bleed-left: 20px;
+    --ej-footer-bleed-right: 20px;
     font-size: 14px;
     padding: 18px 24px;
     border-top: 1px solid var(--neutral-200);

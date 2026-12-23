@@ -1,12 +1,10 @@
 ﻿@inject SampleData ds;
 
-<div class="ej-sb-sidebar">
-    <div class="ej-sb-sidebar-header">
-        <button type="button" class="ej-sb-home ej-sb-icons" onclick="onHomeBtnClick()" aria-label="Go to home">
-            <span class="ej-sb-icons ej-sb-home-icon" aria-hidden="true"></span>
-            <span class="ej-sb-home-text">Home</span>
-        </button>
-    </div>
+<div class="ej-sb-sidebar brs-sidebar-scroll">
+    <button type="button" class="brs-home" aria-label="Home" onclick="onHomeBtnClick()">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2 1 7.1l.9 1.1 1.1-.9V14.5h4V10.5h2v4h4V7.3l1.1.9.9-1.1L8 1.2Z"/></svg>
+        <span>Home</span>
+    </button>
     <div class="ej-sb-toc" role="list">
         @{
             var data = ds.getSampleData();

@@ -1,0 +1,29 @@
+{
+  "Enabled": true,
+  "Provider": "OpenAI",
+  "ApiKey": "",
+  "ApiKeyEnvVar": "BOLDREPORTS_AI_KEY",
+  "DefaultModel": "gpt-4.1",
+  "Models": [
+    {
+      "Id": "gpt-4.1",
+      "Name": "GPT-4.1",
+      "Model": "gpt-4.1"
+    },
+    {
+      "Id": "gpt-4.1-mini",
+      "Name": "GPT-4.1 Mini",
+      "Model": "gpt-4.1-mini"
+    },
+    {
+      "Id": "gpt-4o",
+      "Name": "GPT-4o",
+      "Model": "gpt-4o"
+    },
+    {
+      "Id": "gpt-4o-mini",
+      "Name": "GPT-4o Mini",
+      "Model": "gpt-4o-mini"
+    }
+  ]
+}

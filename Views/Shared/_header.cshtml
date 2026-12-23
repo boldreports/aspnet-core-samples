@@ -12,56 +12,40 @@
         { "React", "react.html" },
         { "Blazor", "blazor.html" }
     };
-    var orderedFrameworks = new System.Collections.Generic.List<string> { "ASP.NET Core" };
-    if (headerData.otherPlatforms != null)
-    {
-        foreach (var p in headerData.otherPlatforms)
-        {
-            var name = (string)p.Name;
-            if (!orderedFrameworks.Contains(name))
-            {
-                orderedFrameworks.Add(name);
-            }
-        }
-    }
+    // Same order in every sample browser: ASP.NET Core, Blazor, Angular, React, JavaScript.
+    var orderedFrameworks = new System.Collections.Generic.List<string> { "ASP.NET Core", "Blazor", "Angular", "React", "JavaScript" };
+    var currentPlatform = (string)headerData.platform;
 }
-<div class="ej-sb-header">
-    <div class="ej-sb-left-side">
-        <div class="ej-sb-hamburger-icon ej-sb-icons" onclick="onHamBurgerClick()"></div>
-        <a class="ej-sb-brand" href="https://www.boldreports.com/" aria-label="Bold Reports home">
-            <img class="ej-sb-brand-icon" src="https://cdn.boldreports.com/website/images/logo/bold-reports-logo.svg" alt="Bold Reports logo" />
-        </a>
-        <span class="ej-sb-divider" aria-hidden="true"></span>
-        <span class="ej-sb-frameworks-label">Frameworks</span>
-    </div>
-
-    <nav class="ej-sb-center" aria-label="Framework navigation">
-        <ul class="ej-sb-nav">
-            @{
-                var currentPlatform = (string)headerData.platform;
-                foreach (var fw in orderedFrameworks)
-                {
-                    var isActive = string.Equals(fw, currentPlatform, System.StringComparison.OrdinalIgnoreCase);
-                    var navClass = "ej-sb-nav-item" + (isActive ? " active" : string.Empty);
-                    var linkPath = frameworkLinks.ContainsKey(fw) ? frameworkLinks[fw] : "";
-                    var fwHref = baseUrl + linkPath;
-                    if (isActive)
+<header class="brs-header">
+    <div class="brs-header-inner">
+        <div class="brs-header-left">
+            <button class="brs-hamburger" type="button" aria-label="Toggle sample list" onclick="onHamBurgerClick()">
+                <span class="brs-hamburger-bars" aria-hidden="true"></span>
+            </button>
+            <a class="brs-logo" href="https://www.boldreports.com/" target="_blank" rel="noopener" aria-label="Bold Reports home">
+                <img src="~/assets/brand/bold-reports-logo-color.svg" alt="Bold Reports by Syncfusion">
+            </a>
+            <nav class="brs-nav" aria-label="Framework selector">
+                <span class="brs-nav-label">Frameworks</span>
+                <div class="brs-nav-list">
+                    @foreach (var fw in orderedFrameworks)
                     {
-                        <li class="@navClass" aria-current="page"><span>@fw</span></li>
+                        var fwHref = baseUrl + frameworkLinks[fw];
+                        if (string.Equals(fw, currentPlatform, System.StringComparison.OrdinalIgnoreCase))
+                        {
+                            <a class="brs-nav-link is-active" aria-current="page">@fw</a>
+                        }
+                        else
+                        {
+                            <a class="brs-nav-link" href="@fwHref" data-platform="@(frameworkLinks[fw].Replace(".html", ""))">@fw</a>
+                        }
                     }
-                    else
-                    {
-                        <li class="@navClass">
-                            <a href="@fwHref">@fw</a>
-                        </li>
-                    }
-                }
-            }
-        </ul>
-    </nav>
-
-    <div class="ej-sb-right-side">
-        <a class="ej-sb-button ej-sb-product-detail" href='@(Context.Request.Path.Value.Contains("report-viewer") ? Configuration["externalURLs:productDetailViewer"] : (Context.Request.Path.Value.Contains("report-designer") ? Configuration["externalURLs:productDetailDesigner"] : Configuration["externalURLs:productDetailWriter"]))' target="_blank" rel="noopener">Product Details</a>
-        <a class="ej-sb-button ej-sb-try-it-free" href="@Configuration["externalURLs:tryItFree"]" target="_blank" rel="noopener">Try it Free</a>
+                </div>
+            </nav>
+        </div>
+        <div class="brs-actions">
+            <a class="brs-btn brs-btn-outline" href="https://www.boldreports.com/pricing/" target="_blank" rel="noopener">Pricing</a>
+            <a class="brs-btn brs-btn-primary" href="@Configuration["externalURLs:tryItFree"]" target="_blank" rel="noopener">Try it Free</a>
+        </div>
     </div>
-</div>
+</header>

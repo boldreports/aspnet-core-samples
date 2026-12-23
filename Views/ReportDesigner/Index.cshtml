@@ -21,6 +21,7 @@
             designerInst = $('#reportdesigner').data('boldReportDesigner')
             let reportName = getReportName();
             designerInst.setModel({
+                aiAssistSettings: { enable: true },
                 previewOptions: {
                     exportItemClick: "onExportItemClick",
                       toolbarSettings: {

@@ -1,6 +1,6 @@
 ﻿function loadTrackingScript() {
-    const script = document.createElement("script");
-    script.src = "https://cdn.boldreports.com/website/js/tracking.js?v=" + new Date().getTime();
+    const script = document.createElement('script');
+    script.src = `https://cdn.boldreports.com/website/js/tracking.js?v=${Date.now()}`;
     script.async = true;
     document.head.appendChild(script);
 }
@@ -66,4 +66,48 @@ window.addEventListener("beforeunload", function () {
 function destroyReportControls() {
     let reportViewerElement = document.querySelector('.e-reportviewer.e-js');
     if (reportViewerElement) $(reportViewerElement).data('boldReportViewer')._ajaxCallMethod("ClearCache", "_clearCurrentServerCache", false);
+}
+
+// Framework selector (.brs-nav-link): landing page of a framework (slug '' = ASP.NET Core).
+function getHref(slug, loc) {
+    loc = loc || window.location;
+    const isLive = (loc.hostname || '').indexOf('boldreports.com') !== -1;
+    return (isLive ? '/home/' : '/') + (slug ? slug + '.html' : '');
+}
+
+// Same report page in another framework when hosted with framework prefixes; otherwise the landing page.
+function computeFrameworkHref(slug, loc) {
+    loc = loc || window.location;
+    const prefixes = { '': 'aspnet-core/', blazor: 'blazor/', angular: 'angular/#/', react: 'react/#/', javascript: 'javascript/#/' };
+    const pathname = loc.pathname || '';
+    const hosted = (loc.hostname || '').indexOf('boldreports.com') !== -1 ||
+        /^\/(aspnet-core|blazor|angular|react|javascript)(\/|$)/i.test(pathname);
+    const source = (loc.hash || '').replace(/^#\/?/, '') + ' ' + pathname + (loc.search || '');
+    const match = source.match(/(report-viewer|report-designer|report-writer)(\/[^?#\s]*)?(\?[^#\s]*)?/);
+    if (!hosted || !match || !prefixes.hasOwnProperty(slug)) {
+        return getHref(slug, loc);
+    }
+    const path = (match[1] + (match[2] || '')).replace(/\/+$/, '') + '/';
+    const query = match[3] || '';
+    if (path.indexOf('report-writer') === 0 && /^(angular|react|javascript)$/.test(slug)) {
+        return getHref(slug, loc);
+    }
+    // JavaScript serves its report designer as a separate page, not a #/ route.
+    if (slug === 'javascript' && path.indexOf('report-designer') === 0) {
+        return '/javascript/' + path + query;
+    }
+    return '/' + prefixes[slug] + path + query;
+}
+
+// ASP.NET Core pages are full page loads, so setting the hrefs once per load keeps them current.
+function updateFrameworkNavLinks() {
+    document.querySelectorAll('.brs-nav-link[data-platform]:not(.is-active)').forEach(function (link) {
+        link.setAttribute('href', computeFrameworkHref(link.getAttribute('data-platform')));
+    });
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateFrameworkNavLinks);
+} else {
+    updateFrameworkNavLinks();
 }

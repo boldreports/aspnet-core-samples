@@ -59,6 +59,7 @@
       "wwwroot/css/common/main-content.css",
       "wwwroot/css/common/sidebar.css",
       "wwwroot/css/common/index.css",
+      "wwwroot/css/common/website-theme.css",
       "wwwroot/extensions/barcode.reportitem.css",
       "wwwroot/extensions/signature.reportitem.css",
       "wwwroot/extensions/signature.dialog.css",
@@ -66,7 +67,8 @@
       "wwwroot/extensions/shape.reportitem.css",
       "wwwroot/extensions/document.reportitem.css",
       "wwwroot/css/bold-reports/v2.0/tailwind-light/bold.report-viewer.min.css",
-      "wwwroot/css/bold-reports/v2.0/tailwind-light/bold.report-designer.min.css"
+      "wwwroot/css/bold-reports/v2.0/tailwind-light/bold.report-designer.min.css",
+      "wwwroot/css/common/brs-shell.css"
     ],
     "minify": {
       "enabled": false
@@ -130,6 +132,7 @@
       "wwwroot/css/common/common.css",
       "wwwroot/css/common/preview.css",
       "wwwroot/css/common/writer.css",
+      "wwwroot/css/common/website-theme.css",
       "wwwroot/extensions/barcode.reportitem.css",
       "wwwroot/extensions/signature.reportitem.css",
       "wwwroot/extensions/signature.dialog.css",
@@ -137,7 +140,8 @@
       "wwwroot/extensions/shape.reportitem.css",
       "wwwroot/extensions/document.reportitem.css",
       "wwwroot/css/bold-reports/v2.0/tailwind-light/bold.report-viewer.min.css",
-      "wwwroot/css/bold-reports/v2.0/tailwind-light/bold.report-designer.min.css"
+      "wwwroot/css/bold-reports/v2.0/tailwind-light/bold.report-designer.min.css",
+      "wwwroot/css/common/brs-shell.css"
     ],
     "minify": {
       "enabled": false
